@@ -54,19 +54,19 @@
   }
 
   .track {
-  display: flex;
-  width: 100%;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none; /* hide scrollbar in Firefox */
-}
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none; /* hide scrollbar in Firefox */
+  }
 
-.track::-webkit-scrollbar {
-  display: none; /* hide scrollbar in Chrome/Safari */
-}
+  .track::-webkit-scrollbar {
+    display: none; /* hide scrollbar in Chrome/Safari */
+  }
 
-.slide {
-  flex: 0 0 100%;
-  scroll-snap-align: center;
-}
+  .slide {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+  }
 }

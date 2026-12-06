@@ -11,7 +11,7 @@ export default function useVisibilityObserver(threshold = 0.1) {
           setIsVisible(true);
         }
       },
-      { threshold }
+      { threshold },
     );
 
     if (ref.current) observer.observe(ref.current);
