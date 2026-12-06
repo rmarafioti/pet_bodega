@@ -1,43 +1,46 @@
+// The site's own images, all in the pet_bodega folder of 3DWD's Cloudinary account. Decorative
+// images (header bars, bones, the dogs at the page edges and in the headline) have an empty alt.
+
 export const navBarDogOne = {
   src: "https://res.cloudinary.com/dzpne110u/image/upload/v1778270978/pet_bodega/assets/bambino_dark_BG_nu03md.svg",
   height: 210,
   width: 99,
-  alt: "...",
+  alt: "",
 };
 
 export const navBarMobileDogTwo = {
   src: "https://res.cloudinary.com/dzpne110u/image/upload/v1779634088/pet_bodega/assets/pattern%20icons/bambino_head_darkBG_tr87as.svg",
   height: 155,
   width: 156,
-  alt: "...",
+  alt: "",
 };
 
 export const two_box_header = {
   src: "https://res.cloudinary.com/dzpne110u/image/upload/v1780937547/pet_bodega/assets/6-8-26/2box_header_ez2a1p.svg",
   height: 124,
   width: 2560,
-  alt: "...",
+  alt: "",
 };
 
 export const one_box_header = {
   src: "https://res.cloudinary.com/dzpne110u/image/upload/v1780937547/pet_bodega/assets/6-8-26/1box_header_i24k6q.svg",
   height: 62,
   width: 2560,
-  alt: "...",
+  alt: "",
 };
 
 export const boneIcon = {
   src: "https://res.cloudinary.com/dzpne110u/image/upload/v1778270980/pet_bodega/assets/bone_dbxe9i.svg",
   height: 42,
   width: 7,
-  alt: "...",
+  alt: "",
 };
 
 /* hero photo slider, desktop and mobile views*/
 export const heroCarousel = [
   {
     id: 1,
-    alt: "...",
+    alt: "The Pet Bodega's red brick storefront",
     desktop: {
       src: "https://res.cloudinary.com/dzpne110u/image/upload/v1793904079/pet_bodega/carousel_images/carousel_01_desktop_h1ktvy.jpg",
       width: 2560,
@@ -51,7 +54,7 @@ export const heroCarousel = [
   },
   {
     id: 2,
-    alt: "...",
+    alt: "Inside the shop: the counter under The Pet Bodega sign, with shelves of pet food and a freezer",
     desktop: {
       src: "https://res.cloudinary.com/dzpne110u/image/upload/v1793904080/pet_bodega/carousel_images/carousel_02_desktop_clr0zm.jpg",
       width: 2560,
@@ -65,7 +68,7 @@ export const heroCarousel = [
   },
   {
     id: 3,
-    alt: "...",
+    alt: "The Pet Bodega team in front of the shop",
     desktop: {
       src: "https://res.cloudinary.com/dzpne110u/image/upload/v1793904080/pet_bodega/carousel_images/carousel_03_desktop_ccj3we.jpg",
       width: 2560,
@@ -79,7 +82,7 @@ export const heroCarousel = [
   },
   {
     id: 4,
-    alt: "...",
+    alt: "The grooming room, with grooming tables and The Pet Bodega logo on the wall",
     desktop: {
       src: "https://res.cloudinary.com/dzpne110u/image/upload/v1793904081/pet_bodega/carousel_images/carousel_04_desktop_o7otv8.jpg",
       width: 2560,
@@ -124,7 +127,7 @@ export const infoCards = [
       src: "https://res.cloudinary.com/dzpne110u/image/upload/v1793904177/pet_bodega/illustrations/grooming_mgkorl.svg",
       width: 223,
       height: 145,
-      alt: "Gromming scissors icon",
+      alt: "Grooming scissors icon",
     },
   },
   {
@@ -144,20 +147,20 @@ export const dogBookEndOne = {
   src: "https://res.cloudinary.com/dzpne110u/image/upload/v1780937548/pet_bodega/assets/6-8-26/floating_dog_bambino_afwz3q.svg",
   height: 341,
   width: 156,
-  alt: "...",
+  alt: "",
 };
 
 export const dogBookEndTwo = {
   src: "https://res.cloudinary.com/dzpne110u/image/upload/v1780937548/pet_bodega/assets/6-8-26/floating_dog_lola_dr3z4a.svg",
   height: 314,
   width: 307,
-  alt: "...",
+  alt: "",
 };
 
 export const pictureFrames = [
   {
     id: 1,
-    alt: "...",
+    alt: "Millie, an Aussiedoodle",
     thumbnail: {
       src: "https://res.cloudinary.com/dzpne110u/image/upload/v1790871893/pet_bodega/assets/10-1-26/dog_01_frame_x8l3yc.png",
       width: 844,
@@ -173,7 +176,7 @@ export const pictureFrames = [
   },
   {
     id: 2,
-    alt: "...",
+    alt: "Russell, a Bichon mix",
     thumbnail: {
       src: "https://res.cloudinary.com/dzpne110u/image/upload/v1791039741/pet_bodega/assets/10-3-26/dog%20images%20full%20set/dog_03_frame_slvqn8.png",
       width: 822,
@@ -189,7 +192,7 @@ export const pictureFrames = [
   },
   {
     id: 3,
-    alt: "...",
+    alt: "Baby, a Pomeranian",
     thumbnail: {
       src: "https://res.cloudinary.com/dzpne110u/image/upload/v1790871896/pet_bodega/assets/10-1-26/dog_08_frame_y4aczg.png",
       width: 915,
@@ -205,7 +208,7 @@ export const pictureFrames = [
   },
   {
     id: 4,
-    alt: "...",
+    alt: "Pippa, a Golden Retriever",
     thumbnail: {
       src: "https://res.cloudinary.com/dzpne110u/image/upload/v1791039737/pet_bodega/assets/10-3-26/dog%20images%20full%20set/dog_02_frame_bjbtke.png",
       width: 986,
@@ -221,7 +224,7 @@ export const pictureFrames = [
   },
   {
     id: 5,
-    alt: "...",
+    alt: "Frank, a Bernedoodle",
     thumbnail: {
       src: "https://res.cloudinary.com/dzpne110u/image/upload/v1791039739/pet_bodega/assets/10-3-26/dog%20images%20full%20set/dog_05_frame_bkv7i6.png",
       width: 680,
@@ -237,7 +240,7 @@ export const pictureFrames = [
   },
   {
     id: 6,
-    alt: "...",
+    alt: "Mallow, a Pit mix",
     thumbnail: {
       src: "https://res.cloudinary.com/dzpne110u/image/upload/v1791039744/pet_bodega/assets/10-3-26/dog%20images%20full%20set/dog_07_frame_idxzky.png",
       width: 974,
@@ -253,7 +256,7 @@ export const pictureFrames = [
   },
   {
     id: 7,
-    alt: "...",
+    alt: "Maya, a Newfoundland",
     thumbnail: {
       src: "https://res.cloudinary.com/dzpne110u/image/upload/v1790871894/pet_bodega/assets/10-1-26/dog_04_frame_tzz7mu.png",
       width: 1167,
@@ -269,7 +272,7 @@ export const pictureFrames = [
   },
   {
     id: 8,
-    alt: "...",
+    alt: "Tinkerbelle, a Basset Hound",
     thumbnail: {
       src: "https://res.cloudinary.com/dzpne110u/image/upload/v1791039743/pet_bodega/assets/10-3-26/dog%20images%20full%20set/dog_06_frame_qkc5xf.png",
       width: 1167,

@@ -1,15 +1,15 @@
-"use client";
-
+// The home page: the hero carousel, the "best sh*t" headline and the four info cards, the dog
+// photo gallery, the reviews and the contact form. A Server Component; the carousel, the fade-in,
+// the gallery and the form are the client islands inside it.
 import Image from "next/image";
 
-import usePhotoGallery from "./_hooks/usePhotoGallery";
-import FadeInSection from "./_components/Fade_In_Section";
-import { heroCarousel, infoCards, navBarDogOne } from "./_data/photos";
-import Photo_Gallery from "./_components/Photo_Gallery";
-import Contact_Form from "./_components/forms/Contact_Form";
-import Hero_Carousel from "./_components/Hero_Carousel";
+import FadeInSection from "@/app/_components/FadeInSection";
+import HeroCarousel from "@/app/_components/HeroCarousel";
+import PhotoGallery from "@/app/_components/PhotoGallery";
+import ContactForm from "@/app/_components/forms/ContactForm";
+import { infoCards, navBarDogOne } from "@/app/_data/photos";
 
-import styles from "./_styling/landing_page.module.css";
+import styles from "@/app/_styling/landing_page.module.css";
 
 function InfoCard() {
   return (
@@ -36,17 +36,9 @@ function InfoCard() {
 }
 
 export default function Home() {
-  const { handleNext, handlePrev, currentImageObj, currentIndex } =
-    usePhotoGallery(heroCarousel);
-
   return (
     <main>
-      <Hero_Carousel
-        currentImageObj={currentImageObj}
-        currentIndex={currentIndex}
-        onPrev={handlePrev}
-        onNext={handleNext}
-      />
+      <HeroCarousel />
       <div className={styles.copy_section} id={styles.copy_section_blk}>
         <div className={styles.info_headline}>
           <h2 className={styles.info_header}>We have the</h2>
@@ -66,7 +58,7 @@ export default function Home() {
         </div>
         <InfoCard />
       </div>
-      <Photo_Gallery />
+      <PhotoGallery />
       <div className={styles.review_section}>
         <h2 className={styles.reviews_header}>Bodega Pet Owners Say</h2>
         <div className={styles.reviews}>
@@ -89,7 +81,7 @@ export default function Home() {
           </p>
         </div>
       </div>
-      <Contact_Form />
+      <ContactForm />
     </main>
   );
 }

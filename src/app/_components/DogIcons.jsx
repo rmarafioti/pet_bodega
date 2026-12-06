@@ -1,10 +1,9 @@
-"use client";
-
+// The two decorative dogs fixed at the page's left and right edges, on every page.
 import Image from "next/image";
 
-import { dogBookEndOne, dogBookEndTwo } from "../_data/photos";
+import { dogBookEndOne, dogBookEndTwo } from "@/app/_data/photos";
 
-import styles from "../_styling/dog_icons.module.css";
+import styles from "@/app/_styling/dog_icons.module.css";
 
 export default function DogIcons() {
   return (

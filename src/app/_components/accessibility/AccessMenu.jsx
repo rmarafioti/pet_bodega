@@ -1,3 +1,5 @@
+// The accessibility menu: Theme, Remove Font Style and Font Size, with Reset. Not rendered yet:
+// it is commented out in AppWrapper until it comes back (Step 1b).
 "use client";
 
 import { useState, useEffect } from "react";
@@ -8,7 +10,7 @@ import { FaCircle } from "react-icons/fa6";
 
 import Toggle from "./Toggle";
 
-import styles from "../../_styling/access_menu.module.css";
+import styles from "@/app/_styling/access_menu.module.css";
 
 export default function AccessMenu({
   accessibility,

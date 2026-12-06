@@ -1,40 +1,27 @@
+// Around every page: the navbar, the dogs at the page edges, the page content with the visitor's
+// accessibility settings applied (plain font, font size), and the footer. The accessibility menu
+// that changes the settings is commented out until it comes back (Step 1b).
 "use client";
 
+import { useState } from "react";
 import { Outfit } from "next/font/google";
 
-import { useState, useEffect } from "react";
-
-import DogIcons from "./DogIcons";
-import Navbar from "../_layout/Navbar";
-import Footer from "../_layout/Footer";
-import Access_Menu from "../_components/accessibility/Access_Menu";
+import DogIcons from "@/app/_components/DogIcons";
+// import AccessMenu from "@/app/_components/accessibility/AccessMenu"; // comes back in Step 1b
+import Footer from "@/app/_layout/Footer";
+import Navbar from "@/app/_layout/Navbar";
 
 const outfit = Outfit({
-  variable: "--main-font",
   weight: ["300", "600"],
   subsets: ["latin"],
 });
 
 export default function AppWrapper({ children }) {
+  // No theme setting: the site has no dark mode, by the client's choice.
   const [accessibility, setAccessibility] = useState({
-    isThemeDark: false,
     isRemoveFontStyle: false,
     fontSizeAdjust: 1,
   });
-
-  useEffect(() => {
-    setAccessibility((prev) => ({
-      ...prev,
-      isThemeDark: window.matchMedia("(prefers-color-scheme: dark)").matches,
-    }));
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.setAttribute(
-      "data-theme",
-      accessibility.isThemeDark ? "dark" : "light",
-    );
-  }, [accessibility.isThemeDark]);
 
   const adjustFontSize = (increment) => {
     setAccessibility((prev) => ({
@@ -55,7 +42,6 @@ export default function AppWrapper({ children }) {
 
   const resetAccessibility = () => {
     setAccessibility({
-      isThemeDark: false,
       isRemoveFontStyle: false,
       fontSizeAdjust: 1,
     });
@@ -65,7 +51,7 @@ export default function AppWrapper({ children }) {
     <>
       <Navbar />
       <DogIcons />
-      {/*<Access_Menu
+      {/*<AccessMenu
         accessibility={accessibility}
         toggleSetting={toggleSetting}
         adjustFontSize={adjustFontSize}

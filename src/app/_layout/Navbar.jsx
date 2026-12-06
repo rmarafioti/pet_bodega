@@ -1,26 +1,32 @@
+// The site navbar, on every page. The full navbar (header bars, the two dogs, the name and the
+// links) shows at the top of the page; once the visitor scrolls past 15% of the window it hides
+// and the small navbar shows. Hash links scroll smoothly to their section on the home page.
+// The mobile navigation and its menu are commented out until they come back.
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+// import { usePathname } from "next/navigation"; // for the commented-out mobile menu
 import Image from "next/image";
 import Link from "next/link";
+
 import {
   dogBookEndOne,
   dogBookEndTwo,
   boneIcon,
   two_box_header,
   one_box_header,
-  navBarMobileDogTwo,
-} from "../_data/photos";
+  // navBarMobileDogTwo, // for the commented-out mobile nav
+} from "@/app/_data/photos";
 
 /* naming conventions to define responsive design*/
-import pc from "../_styling/navbar.module.css";
-import mobile from "../_styling/mobile_nav.module.css";
+import pc from "@/app/_styling/navbar.module.css";
+// import mobile from "@/app/_styling/mobile_nav.module.css"; // for the commented-out mobile nav
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const pathname = usePathname();
+  // The mobile menu's state, for the commented-out mobile nav:
+  // const [menuOpen, setMenuOpen] = useState(false);
+  // const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -31,13 +37,14 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
+  // Closes the mobile menu on navigation, for the commented-out mobile nav:
+  // useEffect(() => {
+  //   setMenuOpen(false);
+  // }, [pathname]);
 
-  const toggleMenu = () => {
-    setMenuOpen(!menuOpen);
-  };
+  // const toggleMenu = () => {
+  //   setMenuOpen(!menuOpen);
+  // };
 
   function handleClick(e) {
     const href = e.currentTarget.getAttribute("href");
@@ -72,6 +79,8 @@ export default function Navbar() {
               width={two_box_header.width}
               alt={two_box_header.alt}
               className={pc.two_box_header}
+              // Above the fold, and the largest paint on wide screens: load it right away.
+              loading="eager"
             />
             <div className={pc.lock_up_container}>
               <Image
@@ -101,6 +110,8 @@ export default function Navbar() {
               width={two_box_header.width}
               alt={two_box_header.alt}
               className={pc.two_box_header}
+              // Above the fold, and the largest paint on wide screens: load it right away.
+              loading="eager"
             />
           </Link>
           <div className={pc.link_container}>
@@ -190,7 +201,7 @@ export default function Navbar() {
               .filter((link) => link.href)
               .map(({ href, label }, index, array) => (
                 <span key={href} className={pc.nav_link_group}>
-                  <Link key={href} href={href} className={pc.nav_link}>
+                  <Link href={href} className={pc.nav_link}>
                     {label}
                   </Link>
                   {/*{index < array.length - 1 && (
@@ -202,23 +213,23 @@ export default function Navbar() {
                       className={pc.bone_icon}
                     />
                   )}*/}
-                  <Image
-                    src={boneIcon.src}
-                    height={boneIcon.height}
-                    width={boneIcon.width}
-                    alt={boneIcon.alt}
-                    className={pc.bone_icon}
-                  />
-                  <a
-                    href="https://www.instagram.com/the.pet.bodega/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={pc.ig_link}
-                  >
-                    Social
-                  </a>
                 </span>
               ))}
+            <Image
+              src={boneIcon.src}
+              height={boneIcon.height}
+              width={boneIcon.width}
+              alt={boneIcon.alt}
+              className={pc.bone_icon}
+            />
+            <a
+              href="https://www.instagram.com/the.pet.bodega/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={pc.ig_link}
+            >
+              Social
+            </a>
           </div>
         </div>
 
