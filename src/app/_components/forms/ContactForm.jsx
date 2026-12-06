@@ -1,125 +1,111 @@
+// The home page's contact form: full name, email and message. Checks the fields in the browser,
+// sends them with EmailJS, then shows a dialog saying the message was sent or failed.
+//
+// EmailJS sends from the browser with public ids (NEXT_PUBLIC_EMAILJS_*): the one standing
+// exception to the 3DWD rule that a contact form never sends from the browser. The form moves to
+// the 3DWD CMS, sending through Resend from the server, in issue #4.
 "use client";
 
-import React, { useState, useRef } from "react";
+import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { IoCloseOutline } from "react-icons/io5";
 
-import styles from "../../_styling/contact_form.module.css";
+import {
+  hasErrors,
+  validateContactMessage,
+} from "@/app/_lib/validateContactMessage";
 
-export default function Contact_Form() {
-  const formRef = useRef();
-  const [isLoading, setIsLoading] = useState(false);
-  const [messageStatus, setMessageStatus] = useState(null);
+import styles from "@/app/_styling/contact_form.module.css";
 
-  const inputForm = {
-    full_name: "",
-    email: "",
-    message: "",
-  };
+// The field names are the EmailJS template's variables, so they must not change.
+const EMPTY_MESSAGE = {
+  full_name: "",
+  email: "",
+  message: "",
+};
+const NO_ERRORS = {
+  full_name: false,
+  email: false,
+  message: false,
+};
 
-  const [formValues, setFormValues] = useState(inputForm);
-
-  const inputValidationError = {
-    full_name: false,
-    email: false,
-    message: false,
-  };
-
-  const [validationError, setValidationError] = useState(inputValidationError);
-
-  const validateAllFields = () => {
-    const errors = {};
-    Object.entries(formValues).forEach(([field, value]) => {
-      if (field === "email") {
-        errors[field] = !isValidEmail(value);
-      } else {
-        errors[field] = value.trim() === "";
-      }
-    });
-    setValidationError(errors);
-    return errors;
-  };
-
-  const isValidEmail = (email) => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-  };
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormValues({
-      ...formValues,
-      [name]: value,
-    });
-  };
-
+export default function ContactForm() {
+  const formRef = useRef(null);
   const dialogRef = useRef(null);
+  const [isLoading, setIsLoading] = useState(false);
+  // null before any send, then "success" or "error" for the last send.
+  const [messageStatus, setMessageStatus] = useState(null);
+  const [formValues, setFormValues] = useState(EMPTY_MESSAGE);
+  const [validationError, setValidationError] = useState(NO_ERRORS);
 
-  const sendEmail = (e) => {
-    e.preventDefault();
+  function handleInputChange(event) {
+    const { name, value } = event.target;
+    setFormValues((prev) => ({ ...prev, [name]: value }));
+  }
 
-    const errors = validateAllFields();
-    const isValid = Object.values(errors).every((error) => !error);
+  async function handleSubmit(event) {
+    event.preventDefault();
 
-    if (!isValid) {
-      console.log("Form validation failed:", validationError);
-      return;
-    }
+    const errors = validateContactMessage(formValues);
+    setValidationError(errors);
+    if (hasErrors(errors)) return;
 
     setIsLoading(true);
+    try {
+      await emailjs.sendForm(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
+        formRef.current,
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
+      );
+      setMessageStatus("success");
+      setValidationError({});
+      formRef.current.reset();
+      setFormValues(EMPTY_MESSAGE);
+    } catch {
+      setMessageStatus("error");
+    }
+    setIsLoading(false);
+    dialogRef.current.showModal();
+  }
 
-    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
-    const serviceID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
-    const templateID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
-
-    emailjs.sendForm(serviceID, templateID, formRef.current, publicKey).then(
-      () => {
-        console.log("MESSAGE SENT!");
-        setMessageStatus("success");
-        setIsLoading(false);
-        setValidationError({});
-        formRef.current.reset();
-        setFormValues(inputForm);
-        dialogRef.current.showModal();
-      },
-      (error) => {
-        console.error("MESSAGE FAILED", error?.text);
-        setMessageStatus("error");
-        setIsLoading(false);
-        dialogRef.current.showModal();
-      },
-    );
-  };
-
-  const closeDialog = () => dialogRef.current.close();
+  function closeDialog() {
+    dialogRef.current.close();
+  }
 
   return (
     <article className={styles.contact_form_container} id="contact_us">
       <h3 className={styles.header}>Send us a message!</h3>
-      <form ref={formRef} onSubmit={sendEmail}>
-        <label className={styles.label}>Full name*</label>
+      <form ref={formRef} onSubmit={handleSubmit}>
+        <label className={styles.label} htmlFor="contact_full_name">
+          Full name*
+        </label>
         <input
           className={styles.name}
           type="text"
+          id="contact_full_name"
           name="full_name"
-          aria-label="full_name"
           value={formValues.full_name}
           onChange={handleInputChange}
         />
-        <label className={styles.label}>Email*</label>
+        <label className={styles.label} htmlFor="contact_email">
+          Email*
+        </label>
         <input
           className={styles.email}
           type="email"
+          id="contact_email"
           name="email"
-          aria-label="email"
           value={formValues.email}
           onChange={handleInputChange}
         />
-        <label className={styles.label}>Your message*</label>
+        <label className={styles.label} htmlFor="contact_message">
+          Your message*
+        </label>
         <textarea
           className={styles.message}
+          id="contact_message"
           name="message"
-          aria-label="additional_information"
           value={formValues.message}
           onChange={handleInputChange}
         />
@@ -127,7 +113,6 @@ export default function Contact_Form() {
         <input
           className={styles.send}
           type="submit"
-          aria-label="form_submit_button"
           value={isLoading ? "Sending..." : "Send"}
           disabled={isLoading}
         />
@@ -150,9 +135,9 @@ export default function Contact_Form() {
       <dialog
         ref={dialogRef}
         className={styles.dialog}
-        onClick={(e) => {
+        onClick={(event) => {
           // close when clicking the backdrop (::backdrop is the dialog element itself)
-          if (e.target === dialogRef.current) closeDialog();
+          if (event.target === dialogRef.current) closeDialog();
         }}
       >
         <div className={styles.close_button_container}>
