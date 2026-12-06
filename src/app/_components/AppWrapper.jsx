@@ -1,13 +1,16 @@
+// Around every page: the navbar, the dogs at the page edges, the page content with the visitor's
+// accessibility settings applied (plain font, font size), and the footer. The accessibility menu
+// that changes the settings is commented out until it comes back (Step 1b).
 "use client";
 
 import { Outfit } from "next/font/google";
 
 import { useState, useEffect } from "react";
 
-import DogIcons from "./DogIcons";
-import Navbar from "../_layout/Navbar";
-import Footer from "../_layout/Footer";
-import Access_Menu from "../_components/accessibility/Access_Menu";
+import DogIcons from "@/app/_components/DogIcons";
+import AccessMenu from "@/app/_components/accessibility/AccessMenu";
+import Footer from "@/app/_layout/Footer";
+import Navbar from "@/app/_layout/Navbar";
 
 const outfit = Outfit({
   variable: "--main-font",
@@ -65,7 +68,7 @@ export default function AppWrapper({ children }) {
     <>
       <Navbar />
       <DogIcons />
-      {/*<Access_Menu
+      {/*<AccessMenu
         accessibility={accessibility}
         toggleSetting={toggleSetting}
         adjustFontSize={adjustFontSize}

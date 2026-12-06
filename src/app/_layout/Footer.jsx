@@ -1,16 +1,17 @@
-"use client";
-
+// The site footer, on every page: the shop's name, address, phone and Instagram, its opening
+// hours, the header bar and the copyright line.
 import Image from "next/image";
-import { two_box_header } from "../_data/photos";
 
-import styles from "../_styling/footer.module.css";
+import { two_box_header } from "@/app/_data/photos";
+
+import styles from "@/app/_styling/footer.module.css";
 
 export default function Footer() {
   return (
     <footer>
       <div className={styles.info_container}>
         <div className={styles.links}>
-          <p className={styles.name}>The Pet Bodgea</p>
+          <p className={styles.name}>The Pet Bodega</p>
           <a
             href="https://share.google/NzzMfuacDRT21yZvV"
             target="_blank"

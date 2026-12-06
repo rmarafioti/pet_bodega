@@ -1,4 +1,5 @@
-import styles from "../../_styling/toggle.module.css";
+// An on/off switch for the accessibility menu.
+import styles from "@/app/_styling/toggle.module.css";
 
 export default function Toggle({ onToggle, isToggled }) {
   const handleToggle = () => {

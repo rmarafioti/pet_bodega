@@ -1,3 +1,5 @@
+/* Global styles: the reset, the colors and fonts, and the base element styles shared by every
+   page. */
 * {
   box-sizing: border-box;
   padding: 0;
@@ -8,10 +10,6 @@
 :root {
   --background: #ffffff;
   --foreground: #000000;
-
-  --main-font: "dinosaurBold", serif;
-  --copy-light: "rocGroteskLight", serif;
-  --copy-bold: "rocGroteskMedium", serif;
 }
 
 html,
@@ -20,7 +18,12 @@ body {
   overflow-x: hidden;
 }
 
+/* The site's fonts. The --font-* variables are set on <body> by next/font in layout.js. */
 body {
+  --main-font: var(--font-dinosaur-bold), serif;
+  --copy-light: var(--font-roc-grotesk-light), serif;
+  --copy-bold: var(--font-roc-grotesk-medium), serif;
+
   color: var(--foreground);
   background: var(--background);
   font-family: var(--main-font);

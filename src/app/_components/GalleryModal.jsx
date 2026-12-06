@@ -1,28 +1,29 @@
+// The dog photo gallery's modal: the enlarged photo with the dog's name and breed, in a native
+// <dialog>. Closes with its X button or Escape.
 "use client";
 
-import React, { useRef, useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 
-import styles from "../_styling/gallery_modal.module.css";
+import styles from "@/app/_styling/gallery_modal.module.css";
 
-export default function Gallery_Modal({ isOpen, closeModal, currentImageObj }) {
+export default function GalleryModal({ isOpen, closeModal, currentImageObj }) {
   const dialogRef = useRef(null);
 
+  // Opens and closes the native dialog to match isOpen.
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
-    if (isOpen) {
-      if (!dialog.open) dialog.showModal();
-    } else {
-      if (dialog.open) dialog.close();
-    }
+    if (isOpen && !dialog.open) dialog.showModal();
+    if (!isOpen && dialog.open) dialog.close();
   }, [isOpen]);
 
-  const handleCancel = (e) => {
-    e.preventDefault();
+  // Escape: close through closeModal, so isOpen stays in step with the dialog.
+  function handleCancel(event) {
+    event.preventDefault();
     closeModal();
-  };
+  }
 
   return (
     <dialog
@@ -39,7 +40,7 @@ export default function Gallery_Modal({ isOpen, closeModal, currentImageObj }) {
             width={currentImageObj.enlarged.width}
             height={currentImageObj.enlarged.height}
             className={styles.photo}
-            priority
+            preload
           />
           <button
             type="button"

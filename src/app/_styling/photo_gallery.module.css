@@ -68,6 +68,17 @@
   transform: rotate(-10deg);
 }
 
+/* Each thumbnail is a button, so the gallery works by keyboard. This cancels the global button
+   rule (padding, width, corners), so the button adds nothing to the thumbnail's look. */
+.thumbnail_button {
+  display: block;
+  padding: 0;
+  width: auto;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+}
+
 .picture {
   margin: 2rem;
   height: 200px;
