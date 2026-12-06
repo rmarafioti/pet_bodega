@@ -79,6 +79,8 @@ export default function Navbar() {
               width={two_box_header.width}
               alt={two_box_header.alt}
               className={pc.two_box_header}
+              // Above the fold, and the largest paint on wide screens: load it right away.
+              loading="eager"
             />
             <div className={pc.lock_up_container}>
               <Image
@@ -108,6 +110,8 @@ export default function Navbar() {
               width={two_box_header.width}
               alt={two_box_header.alt}
               className={pc.two_box_header}
+              // Above the fold, and the largest paint on wide screens: load it right away.
+              loading="eager"
             />
           </Link>
           <div className={pc.link_container}>

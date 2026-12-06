@@ -2,6 +2,8 @@
 
 @docs/site.md
 
+**Never commit without Rich's approval.** Every `git commit` (and so every push and PR) waits until Rich has reviewed the change and explicitly said to commit. Approving a plan is not approval to commit. Build and verify, then stop and ask.
+
 ## Project Overview
 
 The Pet Bodega's website (`https://www.thepetbodegamp.com`): a family-owned pet shop in Mount Prospect, IL. The site is one static home page with a hero carousel, the shop's four services, a dog photo gallery, reviews and a contact form. The shop's owners don't manage any content in the 3D Web Dev Headless CMS yet. Everything on the site (pages, layout, styling, copy and the image list) lives in this repo.
@@ -204,8 +206,8 @@ Rendering is tested by hand: the site in the browser at desktop and phone widths
   - No secret is `NEXT_PUBLIC_`, committed, logged or read in a Client Component
   - No aesthetic styling added
   - Verified in the browser (`npm run dev`, then `next start` after a build)
-- Only commit once the code is reviewed and approved and every check is green
-- Commit, push and open a PR; the PR's CI must be green, then Rich merges it on GitHub
+- Stop and ask Rich to review. Never commit until he explicitly says to commit: approving the plan is not approval to commit, and neither is a green check
+- Once Rich says to commit: commit, push and open a PR; the PR's CI must be green, then Rich merges it on GitHub
 
 When Rich says to commit, first update Progress below to describe the state after the PR merges, on the same branch. After a merge Rich runs `/clear`, so the next task starts from this file and `docs/` alone. Anything worth keeping must be written here first.
 
@@ -214,7 +216,7 @@ When Rich says to commit, first update Progress below to describe the state afte
 - **Scaffold standards (`chore/scaffold-standards`):**
   - Tooling: Prettier, ESLint 10, Vitest and CI (the check job). Next 16.4.6, React 19.3.1, `npm audit` clean.
   - The template's structure and names. The home page is a Server Component.
-  - Bug fixes: the fonts' `[object Object]` body class, both lint errors, the small navbar's repeated Social link, gallery thumbnails usable by keyboard, real alt text, the "Bodgea" typo.
+  - Bug fixes: the fonts' `[object Object]` body class, both lint errors, the small navbar's repeated Social link, gallery thumbnails usable by keyboard, real alt text, the "Bodgea" typo, and the dev-mode LCP warning (the full navbar's header bars, the largest paint on wide screens, load eagerly).
   - The placeholder pages `/AboutUs`, `/OurTeam` and `/featureThree` are removed.
   - Pure cleanup: the site looks and behaves as before. This was checked with a pixel diff of every key state at 1440 px and 390 px, and a behavior comparison against `main`.
 - **Next:**
