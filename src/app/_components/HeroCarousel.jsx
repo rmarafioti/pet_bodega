@@ -1,6 +1,6 @@
 // The home page's hero carousel: one photo at a time (a desktop and a mobile crop), with
-// previous/next buttons on desktop, a swipe on touch screens, the arrow keys once the carousel
-// has focus, and a dot per photo showing the current one.
+// previous/next buttons on desktop, a swipe on touch screens, the arrow keys while a button has
+// focus, and a dot per photo showing the current one.
 "use client";
 
 import { useRef } from "react";
@@ -38,17 +38,14 @@ export default function HeroCarousel() {
     // Ignore short movements and mostly-vertical gestures (page scrolling)
     if (Math.abs(dx) < SWIPE_THRESHOLD || Math.abs(dx) < Math.abs(dy)) return;
 
-    if (dx < 0) handleNext(); // swiped left -> next photo
+    if (dx < 0)
+      handleNext(); // swiped left -> next photo
     else handlePrev(); // swiped right -> previous photo
   }
 
   return (
-    // Focusable so the arrow keys reach handleKeyDown; the region names it for screen readers.
+    // The arrow keys reach handleKeyDown while either arrow button has focus.
     <div
-      tabIndex={0}
-      role="region"
-      aria-roledescription="carousel"
-      aria-label="Photos of the shop"
       onKeyDown={handleKeyDown}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
