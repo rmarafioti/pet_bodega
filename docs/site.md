@@ -1,6 +1,6 @@
 # The Pet Bodega: this site
 
-Everything particular to this website. Once the repo is onboarded to client-kit, the shared CMS docs arrive in `docs/cms/`, synced unchanged and never edited here. Where they say "recorded in `docs/site.md`", the value is below.
+Everything particular to this website. The shared CMS docs are in `docs/cms/`, synced unchanged from client-kit and never edited here. Where they say "recorded in `docs/site.md`", the value is below.
 
 ## Site Details
 
@@ -19,7 +19,7 @@ Everything particular to this website. Once the repo is onboarded to client-kit,
 
 ## Abilities this site uses
 
-None yet.
+None yet. The contact form moves to `docs/cms/contact.md` in issue #4.
 
 ## Quirks
 
