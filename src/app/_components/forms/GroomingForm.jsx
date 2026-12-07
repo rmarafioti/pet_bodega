@@ -89,7 +89,7 @@ export default function GroomingForm() {
   return (
     <article className={styles.grooming_form_container} id="book_grooming">
       <h3 className={form.header}>Let&apos;s get grooming!</h3>
-      <p>
+      <p className={styles.intro}>
         But first we need some info about you and your doggo. We will respond as
         soon as we can with availability. Please note that we can only groom
         dogs that have an up-to-date rabies vaccine. Proof will be required!

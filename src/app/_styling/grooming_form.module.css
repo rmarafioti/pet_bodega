@@ -8,6 +8,16 @@
   scroll-margin-top: 132px;
 }
 
+/* The intro under the header spans the section's width, which is the header's (or the form's,
+   when that is wider). It cancels the header's 2rem bottom margin, so it sits right under the
+   header, with 3rem below it, before the form. width: 0 keeps its text from
+   widening the section; min-width: 100% then fills the section. */
+.intro {
+  width: 0;
+  min-width: 100%;
+  margin: -2rem 0rem 3rem 0rem;
+}
+
 /* The mockup's rows: two or three fields side by side. */
 .row {
   display: flex;
@@ -25,6 +35,12 @@
   /* On phones the navbar is one 68px row, and the fields stack. */
   .grooming_form_container {
     scroll-margin-top: 68px;
+  }
+
+  /* The smaller phone header has less space built in under its letters, so the intro keeps
+     1rem of the header's margin. */
+  .intro {
+    margin-top: -1rem;
   }
 
   .row {

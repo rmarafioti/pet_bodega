@@ -23,7 +23,9 @@ export const metadata = {
 export default function ContactUs() {
   return (
     <main>
-      <section className={landing.review_section}>
+      {/* A div, as on the home page: globals.css hides a plain <section> until FadeInSection
+          marks it visible. */}
+      <div className={landing.review_section}>
         <h2 className={landing.reviews_header}>Come check us out...</h2>
         <div className={styles.visit}>
           <div className={styles.details}>
@@ -58,10 +60,11 @@ export default function ContactUs() {
             width="600"
             height="450"
             loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
           />
         </div>
-      </section>
+      </div>
       <ContactForm />
     </main>
   );

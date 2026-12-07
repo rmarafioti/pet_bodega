@@ -37,6 +37,14 @@
   width: 100%;
 }
 
+/* The one-line fields share one height: a select or a date field otherwise renders shorter or
+   taller than a text field. One line of text, the padding and the 2px borders. */
+.name,
+.email {
+  line-height: 1.5;
+  height: calc(1.5em + 1rem + 4px);
+}
+
 .message {
   height: 120px;
 }
@@ -128,6 +136,11 @@
   .sub_header,
   .form {
     padding: 0.2rem;
+  }
+
+  .name,
+  .email {
+    height: calc(1.5em + 0.4rem + 4px);
   }
 
   .send {

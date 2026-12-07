@@ -30,6 +30,7 @@ export const HOURS = [
   { day: "Sat", time: "9am - 5pm" },
 ];
 
-// Google's embeddable map of the address: no API key needed.
+// Google's embeddable map of the shop's Google listing (its name, rating and reviews), copied from
+// Google Maps → the listing → Share → Embed a map. No API key needed.
 export const MAP_EMBED_URL =
-  "https://www.google.com/maps?q=109+E+Prospect+Ave,+Mt+Prospect,+IL+60056&output=embed";
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2962.1356845465343!2d-87.93717168725114!3d42.06171095377675!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x880fba00365a6a85%3A0x185b5d692fa1e1d7!2sThe%20Pet%20Bodega!5e0!3m2!1sen!2sus!4v1796655005945!5m2!1sen!2sus";

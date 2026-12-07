@@ -243,12 +243,14 @@ When Rich says to commit, first update Progress below to describe the state afte
   - "Send us a message" lands with the form's header in full under the navbar (`scroll-margin-top`: 132px desktop, 68px phones). Baby's and Tinkerbelle's gallery sizes in `_data/photos.js` were wrong and shifted the page as they loaded; fixed.
   - The old commented-out mobile nav, `mobile_nav.module.css` and the unused carousel `.track`/`.slide` rules are deleted.
 - **Client-kit onboarding (backend `docs/deploy.md` → Onboarding, path B): done.** Steps 1–6 are complete: `cms` and `check` are required on `main` (ruleset 28898373), Allow auto-merge and Automatically delete head branches are on, the Vercel Ignored Build Step is set, and client-kit has `autoMerge: true`. One check is still open: the next client-kit change to `docs/cms/` should open a sync PR here that merges itself on green CI.
-- **Phase two (`feat/phase-two`, issue #4), committed locally, not pushed, in review; not merged until the CMS website exists:**
+- **Phase two (`feat/phase-two`, issue #4), pushed with no PR yet: its Vercel preview goes to the designer for an audit; not merged until the CMS website exists:**
   - Nav: contact us, meet us, book grooming (`/#book_grooming`), social; "Call us" commented out.
   - `/contact-us` (details, hours, map, the contact form) and `/meet-us` (a placeholder).
   - The home page's middle review revised, and the grooming form replaces the contact form there.
   - Both forms send through the CMS (`sendContactMessage`); EmailJS and its env vars are removed.
-  - **Next session:** Rich reviews and tests in the browser (desktop and phone widths, both forms against the local CMS backend), then pushes when he says so.
+  - Browser-review fixes (a second commit): the forms' one-line fields (inputs, selects, the date) share one height; the grooming intro spans the header's width, right under the header (1rem below it on phones), 3rem above the form; Contact Us's details block shows (it was a `<section>`, which `globals.css` hides until `FadeInSection` marks it visible; now a `<div>`, as on the home page); its links have no underline and ease to red on hover; on phones the map comes before the details; the map is the shop's Google listing embed.
+  - **Next:** wire the site to the CMS: Rich creates the CMS website, `HEADLESS_CMS_API_URL` and `HEADLESS_CMS_API_KEY` go in `.env.local`, and both forms are tested sending through the backend (Resend) with real messages, and the designer's audit is addressed. The PR is opened when Rich says so.
+  - **After that:** the Meet Us (staff) page waits on the client's info.
   - **Still to build on this branch:** the phone navbar's contact button, once Rich has seen the UI and decided its target and content.
   - **Before merging:** Rich creates the CMS website, sets `HEADLESS_CMS_API_URL` and `HEADLESS_CMS_API_KEY` on Vercel, and removes the `NEXT_PUBLIC_EMAILJS_*` vars there.
 - **CMS:** Rich creates the website in the CMS (API key, webhook secret, `media_folder`) once the client confirms which email the site owner account uses.
