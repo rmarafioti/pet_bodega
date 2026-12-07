@@ -1,6 +1,8 @@
 // The site navbar, on every page. The full navbar (header bars, the two dogs, the name and the
 // links) shows at the top of the page; once the visitor scrolls past 15% of the window it hides
-// and the small navbar shows. Hash links scroll smoothly to their section on the home page.
+// and the small navbar shows. The links are Contact Us, Meet Us, Book grooming (the home page's
+// grooming form) and Social, with bones between. On the home page the full navbar's hash link
+// scrolls smoothly to its section.
 // The accessibility menu (built by AppWrapper) is rendered once, directly inside <nav> and outside
 // both navbars, so the scroll classes never hide it and it stays open when the full navbar
 // collapses. Its slot pins it to the right end of the link bar, the bottom row of either navbar.
@@ -19,6 +21,7 @@ import {
   two_box_header,
   one_box_header,
 } from "@/app/_data/photos";
+import { INSTAGRAM } from "@/app/_data/shop";
 import { useDismiss } from "@/app/_hooks/useDismiss";
 
 /* naming conventions to define responsive design*/
@@ -66,8 +69,11 @@ export default function Navbar({ accessMenu }) {
 
   const links = [
     /*{ href: "/AboutUs", label: "call us" },*/
-    { href: "/#contact_us", label: "send us a message" },
+    /*{ href: "/#contact_us", label: "send us a message" },*/
     /*{ href: "/OurTeam", label: "instagram" },*/
+    { href: "/contact-us", label: "contact us" },
+    { href: "/meet-us", label: "meet us" },
+    { href: "/#book_grooming", label: "book grooming" },
   ];
 
   return (
@@ -121,6 +127,7 @@ export default function Navbar({ accessMenu }) {
           />
         </Link>
         <div className={pc.link_container}>
+          {/* "Call us" is off for now: the phone number is in the footer and on Contact Us.
           <a href="tel:+18472228005" className={pc.phone_number}>
             Call us
           </a>
@@ -130,7 +137,7 @@ export default function Navbar({ accessMenu }) {
             width={boneIcon.width}
             alt={boneIcon.alt}
             className={pc.bone_icon}
-          />
+          />*/}
           {links
             .filter((link) => link.href)
             .map(({ href, label }, index, array) => (
@@ -138,15 +145,15 @@ export default function Navbar({ accessMenu }) {
                 <Link href={href} onClick={handleClick} className={pc.nav_link}>
                   {label}
                 </Link>
-                {/*{index < array.length - 1 && (
-                    <Image
-                      src={boneIcon.src}
-                      height={boneIcon.height}
-                      width={boneIcon.width}
-                      alt={boneIcon.alt}
-                      className={pc.bone_icon}
-                    />
-                  )}*/}
+                {index < array.length - 1 && (
+                  <Image
+                    src={boneIcon.src}
+                    height={boneIcon.height}
+                    width={boneIcon.width}
+                    alt={boneIcon.alt}
+                    className={pc.bone_icon}
+                  />
+                )}
               </span>
             ))}
           <Image
@@ -157,7 +164,7 @@ export default function Navbar({ accessMenu }) {
             className={pc.bone_icon}
           />
           <a
-            href="https://www.instagram.com/the.pet.bodega/"
+            href={INSTAGRAM.href}
             target="_blank"
             rel="noopener noreferrer"
             className={pc.ig_link}
@@ -189,6 +196,7 @@ export default function Navbar({ accessMenu }) {
           />
         </Link>
         <div className={pc.link_container}>
+          {/* "Call us" is off for now: the phone number is in the footer and on Contact Us.
           <a href="tel:+18472228005" className={pc.phone_number}>
             Call us
           </a>
@@ -198,7 +206,7 @@ export default function Navbar({ accessMenu }) {
             width={boneIcon.width}
             alt={boneIcon.alt}
             className={pc.bone_icon}
-          />
+          />*/}
           {links
             .filter((link) => link.href)
             .map(({ href, label }, index, array) => (
@@ -206,15 +214,15 @@ export default function Navbar({ accessMenu }) {
                 <Link href={href} className={pc.nav_link}>
                   {label}
                 </Link>
-                {/*{index < array.length - 1 && (
-                    <Image
-                      src={boneIcon.src}
-                      height={boneIcon.height}
-                      width={boneIcon.width}
-                      alt={boneIcon.alt}
-                      className={pc.bone_icon}
-                    />
-                  )}*/}
+                {index < array.length - 1 && (
+                  <Image
+                    src={boneIcon.src}
+                    height={boneIcon.height}
+                    width={boneIcon.width}
+                    alt={boneIcon.alt}
+                    className={pc.bone_icon}
+                  />
+                )}
               </span>
             ))}
           <Image
@@ -225,7 +233,7 @@ export default function Navbar({ accessMenu }) {
             className={pc.bone_icon}
           />
           <a
-            href="https://www.instagram.com/the.pet.bodega/"
+            href={INSTAGRAM.href}
             target="_blank"
             rel="noopener noreferrer"
             className={pc.ig_link}
@@ -261,6 +269,7 @@ export default function Navbar({ accessMenu }) {
             className={`${pc.nav_menu} ${isMenuOpen ? pc.open : ""}`}
           >
             <ul className={pc.menu_links}>
+              {/* "Call us" is off for now, as in the bars.
               <li>
                 <a
                   href="tel:+18472228005"
@@ -269,7 +278,7 @@ export default function Navbar({ accessMenu }) {
                 >
                   Call us
                 </a>
-              </li>
+              </li>*/}
               {links
                 .filter((link) => link.href)
                 .map(({ href, label }) => (
@@ -285,7 +294,7 @@ export default function Navbar({ accessMenu }) {
                 ))}
               <li>
                 <a
-                  href="https://www.instagram.com/the.pet.bodega/"
+                  href={INSTAGRAM.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={pc.menu_link}

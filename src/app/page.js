@@ -1,12 +1,12 @@
 // The home page: the hero carousel, the "best sh*t" headline and the four info cards, the dog
-// photo gallery, the reviews and the contact form. A Server Component; the carousel, the fade-in,
+// photo gallery, the reviews and the grooming form. A Server Component; the carousel, the fade-in,
 // the gallery and the form are the client islands inside it.
 import Image from "next/image";
 
 import FadeInSection from "@/app/_components/FadeInSection";
 import HeroCarousel from "@/app/_components/HeroCarousel";
 import PhotoGallery from "@/app/_components/PhotoGallery";
-import ContactForm from "@/app/_components/forms/ContactForm";
+import GroomingForm from "@/app/_components/forms/GroomingForm";
 import { infoCards, navBarDogOne } from "@/app/_data/photos";
 
 import styles from "@/app/_styling/landing_page.module.css";
@@ -68,10 +68,9 @@ export default function Home() {
             that didn&apos;t irritate his sensitive skin. ”
           </p>
           <p>
-            “Great place with tons of goodies for your pups! Owner and employees
-            are super nice and accommodating. My dogs love all their new
-            treats/toys and it seems like they have close relationships with
-            local vendors. Will definitely be back!”
+            “Great place with tons of goodies for your pups! Everyone is super
+            nice and accommodating. My dogs love all their new treats/toys and
+            it seems like they have close relationships with local vendors.”
           </p>
           <p>
             “Amazing place with everything you need for a seamless dog wash.
@@ -81,7 +80,7 @@ export default function Home() {
           </p>
         </div>
       </div>
-      <ContactForm />
+      <GroomingForm />
     </main>
   );
 }

@@ -7,9 +7,9 @@
 
 ## Project Overview
 
-The Pet Bodega's website (`https://www.thepetbodegamp.com`): a family-owned pet shop in Mount Prospect, IL. The site is one static home page with a hero carousel, the shop's four services, a dog photo gallery, reviews and a contact form. The shop's owners don't manage any content in the 3D Web Dev Headless CMS yet. Everything on the site (pages, layout, styling, copy and the image list) lives in this repo.
+The Pet Bodega's website (`https://www.thepetbodegamp.com`): a family-owned pet shop in Mount Prospect, IL. The site is three static pages: the home page (a hero carousel, the shop's four services, a dog photo gallery, reviews and the grooming form), Contact Us (the shop's details, hours and map, and the general contact form) and Meet Us (a placeholder). The shop's owners don't manage any content in the 3D Web Dev Headless CMS yet; both forms send through it. Everything on the site (pages, layout, styling, copy and the image list) lives in this repo.
 
-The site is built from `rmarafioti/frontend_scaffold`, the template every 3D Web Dev client website starts from, but it predates the template's current form. It was brought up to the template's standards in the `chore/scaffold-standards` branch. It is onboarded to `rmarafioti/client-kit` (backend `docs/deploy.md` → Onboarding a client website, path B): `docs/cms/` is synced from it and imported above, and CI checks the folder matches client-kit. The site uses no CMS abilities yet; the contact form moves to the CMS in issue #4 (The CMS Integration below).
+The site is built from `rmarafioti/frontend_scaffold`, the template every 3D Web Dev client website starts from, but it predates the template's current form. It was brought up to the template's standards in the `chore/scaffold-standards` branch. It is onboarded to `rmarafioti/client-kit` (backend `docs/deploy.md` → Onboarding a client website, path B): `docs/cms/` is synced from it and imported above, and CI checks the folder matches client-kit. The one CMS ability it uses is the contact form (`docs/cms/contact.md`), for both forms (The CMS Integration below).
 
 This site has no login, no database, no user accounts and no stored user data.
 
@@ -23,7 +23,7 @@ This site's details (URL, Vercel project, image folder, pages, the contact form)
 
 - Framework: Next.js (current stable, App Router) / JavaScript
 - Rendering: static. Server Components by default; small client islands for interaction.
-- Contact form: EmailJS, sent from the browser (the standing exception below), until issue #4 moves it to the CMS
+- Forms: the contact and grooming forms send through the 3DWD CMS (which sends with Resend) from the `sendContactMessage` server action
 - Images: `next/image`, from this site's own `pet_bodega` folder in 3DWD's Cloudinary account
 - Fonts: DINosaur Bold and Roc Grotesk (local, `src/app/_fonts/`), Outfit (Google)
 - Icons: `react-icons`
@@ -37,12 +37,12 @@ This site's details (URL, Vercel project, image folder, pages, the contact form)
 root
 ├── src/
 │   ├── test/
-│   │   └── setup.js              *clears the NEXT_PUBLIC_EMAILJS_* vars before each test
+│   │   └── setup.js              *clears the HEADLESS_CMS_* vars before each test
 │   └── app/
 │       ├── _components/          *all one-time and reusable components
 │       │   ├── AppWrapper.jsx    *Client Component: the accessibility settings and menu (handed to Navbar), DogIcons, the page content with the settings applied, Footer
 │       │   ├── accessibility/    *AccessMenu.jsx and Toggle.jsx (real buttons; Navbar renders the menu inside <nav>)
-│       │   ├── forms/            *ContactForm.jsx (EmailJS) and its test
+│       │   ├── forms/            *ContactForm.jsx (Contact Us) and GroomingForm.jsx (home page), each with its test; SentDialog.jsx (the sent/failed dialog), FieldError.jsx (a field's message), Honeypot.jsx (the spam trap)
 │       │   ├── DogIcons.jsx      *the two decorative dogs at the page edges
 │       │   ├── FadeInSection.jsx *a section that fades in when scrolled into view
 │       │   ├── GalleryModal.jsx  *the dog gallery's enlarged photo, name and breed, in a <dialog>
@@ -50,17 +50,25 @@ root
 │       │   ├── PhotoGallery.jsx  *the framed dog thumbnails (buttons) and their modal
 │       │   └── ResponsiveImage.jsx *one image, a desktop and a mobile source
 │       ├── _data/
+│       │   ├── grooming.js       *the grooming form's breeds (suggestions), ages, weights and frequencies
 │       │   ├── photos.js         *the site's own images and the info cards' copy
+│       │   ├── shop.js           *the shop's address, phone, Instagram, hours and map (the footer and Contact Us)
 │       │   └── site.js           *the site's name, description and production URL (layout metadata)
 │       ├── _fonts/               *the local font files
-│       ├── _hooks/               *client-only UI hooks: usePhotoGallery, useVisibility, useDismiss (closes a popup on an outside press or Escape)
+│       ├── _hooks/               *client-only UI hooks: usePhotoGallery, useVisibility, useDismiss (closes a popup on an outside press or Escape), useSendForm (a form's values, checks and send)
 │       ├── _layout/              *Navbar.jsx (full and small navbars, the accessibility menu, the phone hamburger menu) and Footer.jsx
 │       ├── _lib/
+│       │   ├── checkField.js     *the checks both forms share, and the CMS's length limits
 │       │   ├── isEmail.js        *the email check
-│       │   └── validateContactMessage.js *the contact form's field checks
+│       │   ├── isPhone.js        *the phone check, and formatPhone (XXX-XXX-XXXX)
+│       │   ├── sendContactMessage.js *server action: checks a form again and sends it through the CMS (docs/cms/contact.md)
+│       │   ├── validateContactMessage.js *the contact form's field checks
+│       │   └── validateGroomingRequest.js *the grooming form's field checks
 │       ├── _styling/             *all module.css files (form_modal.module.css is unused, kept for issue #4's success modal)
 │       ├── globals.css           *global styling: the reset, colors, the font variables
 │       ├── layout.js             *root layout (local fonts, AppWrapper, site-wide metadata)
+│       ├── contact-us/page.js    *Contact Us: the shop's details, hours and map, and the contact form
+│       ├── meet-us/page.js       *Meet Us: a placeholder
 │       └── page.js               *home page
 ├── public/                       *the favicon
 ├── docs/
@@ -69,7 +77,7 @@ root
 ├── .github/
 │   └── workflows/
 │       └── ci.yml                *copied unchanged from client-kit's templates/ci.yml: the cms drift-check job plus the check job (lint, Prettier check, test, build)
-├── .env.example                  *the NEXT_PUBLIC_EMAILJS_* names, empty values
+├── .env.example                  *the HEADLESS_CMS_API_URL and HEADLESS_CMS_API_KEY names, empty values
 ├── .gitignore                    *create-next-app's, plus !.env.example so the example is committed
 ├── .prettierignore               *docs/cms/, so npm run format never reformats the synced docs
 ├── .prettierrc
@@ -86,7 +94,7 @@ root
 
 ## The CMS Integration
 
-`docs/cms/` is the source of truth for everything between this site and the CMS. Follow it exactly. `client-website.md` is the base (env vars, the API, `cmsFetch()`, images, the revalidate route, the Next.js version check, testing) and is imported above. Each ability has its own doc beside it (`posts.md`, `galleries.md`, `staff-profiles.md`, `contact.md`), read when the work touches that ability. `docs/site.md` says which abilities this site uses: none yet. So the site has no `cmsFetch()`, no `/api/revalidate` route and no `HEADLESS_CMS_*` vars yet. They are built from `docs/cms/` once the site has a CMS website, starting with the contact form (`contact.md`) in issue #4.
+`docs/cms/` is the source of truth for everything between this site and the CMS. Follow it exactly. `client-website.md` is the base (env vars, the API, `cmsFetch()`, images, the revalidate route, the Next.js version check, testing) and is imported above. Each ability has its own doc beside it (`posts.md`, `galleries.md`, `staff-profiles.md`, `contact.md`), read when the work touches that ability. `docs/site.md` says which abilities this site uses: only the contact form (`contact.md`), so the site has `sendContactMessage` and the `HEADLESS_CMS_API_URL` and `HEADLESS_CMS_API_KEY` vars. It shows no CMS content yet, so it has no `cmsFetch()`, no `/api/revalidate` route and no `HEADLESS_CMS_WEBHOOK_SECRET`; they are built from `client-website.md` when it first does.
 
 - **`docs/cms/` is synced from the client-kit repo and never edited here, not even a typo.** Every client website gets the same copy. Its facts come from the CMS backend's docs, and the backend's Documentation Sync keeps client-kit in step. If something in it looks wrong or out of date, tell Rich, and the backend session fixes it in client-kit.
 - **Sync pull requests:** client-kit's Sync workflow opens a PR from `3dwd-sync[bot]` (branch `3dwd-sync/…`) whenever `docs/cms/` changes. Those PRs auto-merge once CI passes, once Rich turns that on in client-kit. Every other PR waits for Rich.
@@ -99,19 +107,13 @@ root
 These are part of every 3D Web Dev client website. They are restyled per site but never removed without Rich saying so.
 
 - **The accessibility menu** (`_components/accessibility/`): Remove Font Style (a plain system font) and Font Size (four steps), with Reset. This site has no Theme setting: the client chose no dark mode. `AppWrapper` holds the settings and builds the menu; `Navbar` renders it once inside `<nav>`, outside both navbars: a square button at the right end of the link bar, whose panel opens below the bar, so it stays visible when the full navbar collapses on scroll. The button and panel are styled like the rest of this site: angular, black with a thin white border, the info cards' title font (Roc Grotesk medium), red on hover, and a rounded toggle that turns red when on.
-- **The contact form** (`_components/forms/ContactForm.jsx`): full name, email and message, checked in the browser, then a dialog that says the message was sent or failed.
+- **The contact form** (`_components/forms/ContactForm.jsx`, on Contact Us): full name, email and message, checked in the browser, sent through the CMS, then a dialog that says the message was sent or failed. The grooming form works the same way.
 - **The footer credit:** every client footer reads "Site by 3D Web Dev", linking to `https://3dwebdev.com`.
-
-## The EmailJS exception
-
-The template sends the contact form through the CMS from a server action. This site still sends it with EmailJS from the browser, using the public `NEXT_PUBLIC_EMAILJS_*` ids. That is the one standing exception to "never send the contact form from the browser". The form's field names (`full_name`, `email`, `message`) are the EmailJS template's variables, so they don't change while it is on EmailJS.
-
-In issue #4 (phase two), the form moves to the 3DWD CMS, which sends through Resend. The new grooming form is built at the same time. Until then, don't change how the form sends.
 
 ## Anti-Patterns to Avoid
 
 **Never expose a secret:**
-The EmailJS ids are public by design. Any future secret (`HEADLESS_CMS_API_KEY`, `HEADLESS_CMS_WEBHOOK_SECRET`) is server-only: never `NEXT_PUBLIC_`, never read in a Client Component, never committed or logged.
+Every secret (`HEADLESS_CMS_API_KEY`, and later `HEADLESS_CMS_WEBHOOK_SECRET`) is server-only: never `NEXT_PUBLIC_`, never read in a Client Component, never committed or logged. Only `sendContactMessage` reads the API key. A form never sends from the browser.
 
 **A page must never quietly become dynamic:**
 Fast static pages and SEO are why this site is static. Don't use `cookies()`, `headers()`, `searchParams`, `cache: "no-store"` or `dynamic = "force-dynamic"` on any page. After any change, confirm in the `next build` output that every page is still ○.
@@ -172,7 +174,7 @@ A review is read-only. It produces findings; it never edits code. Fixes are thei
 4. **Comments are necessary and true**, and every file keeps an accurate header comment.
 5. **Docs match code:** the architecture tree, `docs/site.md`, Progress, `README.md` and `.env.example` describe what is in the repo.
 6. **The Anti-Patterns still hold:** no exposed secret, static pages, Server Component pages, no aesthetic styling.
-7. **Every state renders:** the carousel (buttons, swipe, keys), the gallery (open and close by mouse and keyboard), the accessibility menu (open, each setting, Reset and close, by mouse and keyboard, at the top and scrolled), and the contact form (a field missing, a bad email, a send failure and a success).
+7. **Every state renders:** the carousel (buttons, swipe, keys), the gallery (open and close by mouse and keyboard), the accessibility menu (open, each setting, Reset and close, by mouse and keyboard, at the top and scrolled), and both forms (a field missing, a bad email or phone, a send failure and a success).
 8. **Tooling is clean:** `npm test`, `npm run lint`, `npm run format` (no diff) and `npm run build` pass, with every page static, and the PR's CI is green.
 
 ### Output
@@ -187,8 +189,9 @@ Vitest, node environment. `npm test` runs the suite once; `npm run test:watch` w
 
 The boundaries, where a mistake breaks the site silently:
 
-- **`isEmail` and `validateContactMessage`:** blank and whitespace-only fields, a bad email, a complete message.
-- **The contact form** (jsdom, `@emailjs/browser` mocked): an empty submit shows the field errors and sends nothing; a valid message is sent once with the EmailJS ids and the dialog says it was sent; a failed send shows the error message.
+- **`isEmail`, `isPhone`, `validateContactMessage` and `validateGroomingRequest`:** blank and whitespace-only fields, a bad email or phone, a choice not in its list, the CMS's length limits, a complete message.
+- **`sendContactMessage`** (fetch stubbed): a filled honeypot, an unset API URL, an unknown form and a field that fails the server's check send nothing; what each form sends (the URL, headers, body, the grooming extras); what a 201, a 400 with fields, a 429 and a network failure return.
+- **The contact and grooming forms** (jsdom, fetch stubbed, the real server action): an empty submit shows the field messages and sends nothing; a valid message is sent once and the dialog says it was sent; a failed send shows the error message; a CMS field message shows under its field; a bad phone is refused.
 - **A bug that was fixed:** write the failing test first, then fix the code, so it can't come back.
 
 Don't write a test for: static markup, styling, metadata, a constant, or Next.js behaviour itself. Rendering is checked by hand.
@@ -198,13 +201,13 @@ Don't write a test for: static markup, styling, metadata, a constant, or Next.js
 - **Location and naming:** the test sits next to the file it tests. Shared support lives in `src/test/`. One describe per unit; each it reads as a behaviour sentence.
 - **Arrange → Act → Assert,** separated by a blank line. One behaviour per test.
 - **Test behaviour, not implementation:** assert on what was sent and what the visitor sees, never on internals.
-- **Mock only the edges:** EmailJS (`vi.mock("@emailjs/browser")`), env vars with `vi.stubEnv` (never real values), and browser APIs jsdom lacks (`showModal`). Nothing else in our own code is mocked.
+- **Mock only the edges:** the CMS (`vi.stubGlobal("fetch", …)`), env vars with `vi.stubEnv` (never real values), and browser APIs jsdom lacks (`showModal`). Nothing else in our own code is mocked.
 - **Independent:** mocks and stubbed env vars reset after each test (`vitest.config.mjs`). Tests pass in any order and alone.
 - **No snapshots.**
 
 ### Manual testing
 
-Rendering is tested by hand: the site in the browser at desktop and phone widths, under `npm run dev` and `next start` after a build. The contact form is checked with a real message on every change to it.
+Rendering is tested by hand: the site in the browser at desktop and phone widths, under `npm run dev` and `next start` after a build. The forms are checked with a real message on every change to them, against the local CMS backend.
 
 ## Workflow Checklist
 
@@ -239,14 +242,15 @@ When Rich says to commit, first update Progress below to describe the state afte
   - Phones: a one-row navbar (the name, the accessibility button and a hamburger menu; the dogs hidden for now; the right-hand dog in the open menu). Both popups close on an outside press or Escape (`useDismiss`). New hovers apply only with a mouse.
   - "Send us a message" lands with the form's header in full under the navbar (`scroll-margin-top`: 132px desktop, 68px phones). Baby's and Tinkerbelle's gallery sizes in `_data/photos.js` were wrong and shifted the page as they loaded; fixed.
   - The old commented-out mobile nav, `mobile_nav.module.css` and the unused carousel `.track`/`.slide` rules are deleted.
-- **Client-kit onboarding (backend `docs/deploy.md` → Onboarding, path B), in progress:**
-  - Steps 1 to 3 done: the `3dwd-sync` App is installed, the repo is in client-kit's `clients.json` (`autoMerge: false`), and the sync PR (#8) merged `docs/cms/` into `main`.
-  - Step 4 done (`chore/client-kit`): `ci.yml` is client-kit's `templates/ci.yml` (the `cms` and `check` jobs), `CLAUDE.md` imports `@docs/cms/client-website.md` and has The CMS Integration section, and `docs/site.md` says the site uses no abilities yet. `next.config` is unchanged (no `media_folder` yet) and `.prettierignore` already listed `docs/cms/`.
-  - Step 5, early part: a `main` ruleset (id 28898373) requires the `check` status check. Now that step 4's PR has run client-kit's CI, Rich edits it to also require `cms`.
-  - **Next:** the rest of step 5 and step 6, quoted word for word from `docs/deploy.md` for Rich: tick Allow auto-merge and Automatically delete head branches, add `cms` to the ruleset, set the Vercel Ignored Build Step, then a backend session sets `autoMerge` to `true` in client-kit. Onboarding is done when the next client-kit change to `docs/cms/` opens a sync PR here that merges itself on green CI.
-- **Next:**
-  - A contact button on the left of the phone navbar (Rich's "north star" contact button).
-  - Then issue #4 (phase two): new pages `/contact-us` and `/meet-us`, the grooming form, the revised nav links and review, and the contact form moved to the CMS and Resend.
+- **Client-kit onboarding (backend `docs/deploy.md` → Onboarding, path B): done.** Steps 1–6 are complete: `cms` and `check` are required on `main` (ruleset 28898373), Allow auto-merge and Automatically delete head branches are on, the Vercel Ignored Build Step is set, and client-kit has `autoMerge: true`. One check is still open: the next client-kit change to `docs/cms/` should open a sync PR here that merges itself on green CI.
+- **Phase two (`feat/phase-two`, issue #4), committed locally, not pushed, in review; not merged until the CMS website exists:**
+  - Nav: contact us, meet us, book grooming (`/#book_grooming`), social; "Call us" commented out.
+  - `/contact-us` (details, hours, map, the contact form) and `/meet-us` (a placeholder).
+  - The home page's middle review revised, and the grooming form replaces the contact form there.
+  - Both forms send through the CMS (`sendContactMessage`); EmailJS and its env vars are removed.
+  - **Next session:** Rich reviews and tests in the browser (desktop and phone widths, both forms against the local CMS backend), then pushes when he says so.
+  - **Still to build on this branch:** the phone navbar's contact button, once Rich has seen the UI and decided its target and content.
+  - **Before merging:** Rich creates the CMS website, sets `HEADLESS_CMS_API_URL` and `HEADLESS_CMS_API_KEY` on Vercel, and removes the `NEXT_PUBLIC_EMAILJS_*` vars there.
 - **CMS:** Rich creates the website in the CMS (API key, webhook secret, `media_folder`) once the client confirms which email the site owner account uses.
 
 ## Plan Authoring

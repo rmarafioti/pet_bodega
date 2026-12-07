@@ -1,41 +1,45 @@
-// Tests the contact form's field checks: blank fields and a bad email are errors.
+// Tests the contact form's field checks: blank fields, a bad email and a field over the CMS's
+// limit each get a message; a complete message gets none.
 import { describe, expect, it } from "vitest";
 
-import { hasErrors, validateContactMessage } from "./validateContactMessage";
+import { hasErrors } from "./checkField";
+import { validateContactMessage } from "./validateContactMessage";
 
 const VALID_MESSAGE = {
-  full_name: "Lexi Shepherd",
+  name: "Lexi Shepherd",
   email: "lexi@example.com",
   message: "Do you have a self wash slot on Saturday?",
 };
+const NO_ERRORS = { name: "", email: "", message: "" };
 
 describe("validateContactMessage", () => {
   it("finds no errors in a complete message", () => {
     const errors = validateContactMessage(VALID_MESSAGE);
 
-    expect(errors).toEqual({ full_name: false, email: false, message: false });
+    expect(errors).toEqual(NO_ERRORS);
     expect(hasErrors(errors)).toBe(false);
   });
 
   it("flags every field of an empty message", () => {
-    const errors = validateContactMessage({
-      full_name: "",
-      email: "",
-      message: "",
-    });
+    const errors = validateContactMessage({ name: "", email: "", message: "" });
 
-    expect(errors).toEqual({ full_name: true, email: true, message: true });
+    expect(errors).toEqual({
+      name: "*Please enter your full name",
+      email: "*Please enter your email",
+      message: "*Please leave us a message",
+    });
     expect(hasErrors(errors)).toBe(true);
   });
 
   it("flags a name or message that is only whitespace", () => {
     const errors = validateContactMessage({
       ...VALID_MESSAGE,
-      full_name: "   ",
+      name: "   ",
       message: "\n\t",
     });
 
-    expect(errors).toEqual({ full_name: true, email: false, message: true });
+    expect(errors.name).toBe("*Please enter your full name");
+    expect(errors.message).toBe("*Please leave us a message");
   });
 
   it("flags an email that doesn't look like one", () => {
@@ -44,6 +48,17 @@ describe("validateContactMessage", () => {
       email: "lexi@example",
     });
 
-    expect(errors).toEqual({ full_name: false, email: true, message: false });
+    expect(errors).toEqual({ ...NO_ERRORS, email: "*Please enter your email" });
+  });
+
+  it("flags a name over 100 characters and a message over 5000", () => {
+    const errors = validateContactMessage({
+      ...VALID_MESSAGE,
+      name: "a".repeat(101),
+      message: "a".repeat(5001),
+    });
+
+    expect(errors.name).toBe("*Please keep this under 100 characters");
+    expect(errors.message).toBe("*Please keep this under 5000 characters");
   });
 });

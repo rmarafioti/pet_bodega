@@ -1,0 +1,34 @@
+/* The grooming form's structure only. Its labels, fields, Send, header and dialog use the contact
+   form's classes (contact_form.module.css), so it looks the same. */
+
+/* "Book grooming" scrolls the section's top to just under the navbar, so the header shows in
+   full below it: 132px is the collapsed (small) navbar's height, which shows once scrolled. */
+.grooming_form_container {
+  composes: contact_form_container from "./contact_form.module.css";
+  scroll-margin-top: 132px;
+}
+
+/* The mockup's rows: two or three fields side by side. */
+.row {
+  display: flex;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 667px) {
+  /* On phones the navbar is one 68px row, and the fields stack. */
+  .grooming_form_container {
+    scroll-margin-top: 68px;
+  }
+
+  .row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

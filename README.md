@@ -8,11 +8,11 @@ Requires Node 24.
 
 ```sh
 npm install
-cp .env.example .env.local   # then fill in the EmailJS ids
+cp .env.example .env.local   # then fill in the CMS URL and API key
 npm run dev                  # http://localhost:3000
 ```
 
-The site builds and renders with an empty `.env.local`; only the contact form needs the EmailJS ids to send.
+The site builds and renders with an empty `.env.local`; only the contact and grooming forms need `HEADLESS_CMS_API_URL` and `HEADLESS_CMS_API_KEY` to send (http://localhost:4000 with the CMS backend running locally).
 
 ## Scripts
 

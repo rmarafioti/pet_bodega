@@ -1,0 +1,31 @@
+/* The Contact Us page's structure only: the shop's details beside the map, stacked on phones. The
+   section, its header and the form use the home page's and the contact form's classes. */
+
+.visit {
+  display: flex;
+  align-items: flex-start;
+  gap: 3rem;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The map shrinks to fit a narrow screen. */
+.map {
+  max-width: 100%;
+}
+
+@media (max-width: 667px) {
+  .visit {
+    flex-direction: column;
+    align-items: center;
+  }
+}

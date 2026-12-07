@@ -1,8 +1,9 @@
 // The site footer, on every page: the shop's name, address, phone and Instagram, its opening
-// hours, the header bar and the 3D Web Dev credit.
+// hours (all from _data/shop.js), the header bar and the 3D Web Dev credit.
 import Image from "next/image";
 
 import { two_box_header } from "@/app/_data/photos";
+import { ADDRESS, HOURS, INSTAGRAM, PHONE, SHOP_NAME } from "@/app/_data/shop";
 
 import styles from "@/app/_styling/footer.module.css";
 
@@ -11,37 +12,35 @@ export default function Footer() {
     <footer>
       <div className={styles.info_container}>
         <div className={styles.links}>
-          <p className={styles.name}>The Pet Bodega</p>
+          <p className={styles.name}>{SHOP_NAME}</p>
           <a
-            href="https://share.google/NzzMfuacDRT21yZvV"
+            href={ADDRESS.href}
             target="_blank"
             rel="noopener noreferrer"
             className={styles.google_link}
           >
-            109 E Prospect Ave,
+            {ADDRESS.street},
             <br />
-            Mt Prospect, IL 60056
+            {ADDRESS.city}
           </a>
-          <a href="tel:+18472228005" className={styles.phone_number}>
-            847.222.8005
+          <a href={PHONE.href} className={styles.phone_number}>
+            {PHONE.label}
           </a>
           <a
-            href="https://www.instagram.com/the.pet.bodega/"
+            href={INSTAGRAM.href}
             target="_blank"
             rel="noopener noreferrer"
             className={styles.ig_link}
           >
-            @the.pet.bodega
+            {INSTAGRAM.label}
           </a>
         </div>
         <div className={styles.hours}>
-          <p>Sun: Closed</p>
-          <p>Mon: 10am - 7pm</p>
-          <p>Tues: 9am - 7pm</p>
-          <p>Wed: 10am - 7pm</p>
-          <p>Thurs: 9am - 7pm</p>
-          <p>Fri: 9am - 7pm</p>
-          <p>Sat: 9am - 5pm</p>
+          {HOURS.map(({ day, time }) => (
+            <p key={day}>
+              {day}: {time}
+            </p>
+          ))}
         </div>
       </div>
       <Image

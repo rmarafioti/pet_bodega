@@ -1,11 +1,8 @@
-/* "Send us a message" scrolls the section's top to just under the navbar, so the header shows in
-   full below it: 132px is the collapsed (small) navbar's height, which shows once scrolled. */
 .contact_form_container {
   display: flex;
   flex-direction: column;
   margin: 0rem 0rem 4rem 0rem;
   padding-top: 2rem;
-  scroll-margin-top: 132px;
 }
 
 .header {
@@ -84,7 +81,14 @@
   font-size: 28px;
 }
 
+/* A button: the global button rule is cancelled so it keeps the old icon box's look. */
 .close_button_container {
+  display: flex;
+  padding: 0;
+  width: auto;
+  border-radius: 0;
+  background: none;
+  color: inherit;
   align-self: flex-end;
   height: 42px;
   border: 2px solid var(--foreground);
@@ -97,15 +101,22 @@
   font-size: 38px;
 }
 
+/* The honeypot: hidden from people, still in the form for bots. */
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .dialog::backdrop {
   background: rgba(0, 0, 0, 0.8);
 }
 
 @media (max-width: 667px) {
-  /* On phones the navbar is one 68px row. */
   .contact_form_container {
     margin: 0rem 0rem 2rem 0rem;
-    scroll-margin-top: 68px;
   }
 
   .header {

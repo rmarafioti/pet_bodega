@@ -1,19 +1,20 @@
-// Checks the contact form's fields: a full name and a message that aren't blank, and an email
-// that looks like one. Returns one entry per field, true when that field has an error.
+// Checks the contact form's fields: a full name and a message that aren't blank or too long, and
+// an email that looks like one. Returns each field's message, "" when the field is fine.
+import { MESSAGE_MAX, NAME_MAX, checkText } from "./checkField";
 import { isEmail } from "./isEmail";
 
-function isBlank(value) {
-  return typeof value !== "string" || value.trim() === "";
-}
-
-export function validateContactMessage({ full_name, email, message }) {
+export function validateContactMessage({ name, email, message }) {
   return {
-    full_name: isBlank(full_name),
-    email: !isEmail(email),
-    message: isBlank(message),
+    name: checkText(name, {
+      isRequired: true,
+      max: NAME_MAX,
+      missing: "*Please enter your full name",
+    }),
+    email: isEmail(email) ? "" : "*Please enter your email",
+    message: checkText(message, {
+      isRequired: true,
+      max: MESSAGE_MAX,
+      missing: "*Please leave us a message",
+    }),
   };
-}
-
-export function hasErrors(errors) {
-  return Object.values(errors).some(Boolean);
 }
