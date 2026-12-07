@@ -1,53 +1,58 @@
+/* The accessibility menu and its open button (AccessMenu.jsx). The button is a square in the
+   navbar's link bar (placed by .controls_slot in navbar.module.css), and the panel opens from
+   the bottom of the bar. The panel is styled like the rest of the site: angular, black with white
+   text and a thin white border, the info cards' title font (Roc Grotesk medium) throughout,
+   and white square buttons that turn red on hover like the contact form's Send. The
+   navbar sits outside the page content, so the font size setting scales the page, not the button
+   or the menu. */
 .accessIcon {
-  font-size: 70px;
-  padding: 1rem;
-  position: fixed;
-  top: 114px;
-  right: 0px;
-  border-radius: 10px;
-  border-bottom-right-radius: 0px;
-  border-top-right-radius: 0px;
-  background-color: var(--background);
-  z-index: 1000;
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.4);
+  padding: 0.5rem;
+  /* Square, like the rest of the site: black with a white figure, and a thin white border so the
+     button shows on the black bar. */
+  border-radius: 0;
+  background-color: var(--foreground);
+  color: var(--background);
+  border: 1px solid var(--background);
   cursor: pointer;
+  /* A square with the padding inside it (border-box), instead of the global button width. */
+  width: 40px;
+  height: 40px;
+  /* The slot lets clicks through to the link bar; the button and the menu take them back. */
+  pointer-events: auto;
+  transition:
+    color 0.5s ease-in-out,
+    border-color 0.5s ease-in-out;
+}
+
+/* The icon fills the button inside its padding. */
+.accessIcon svg,
+.iconButton svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .accessMenu {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--copy-bold);
+  color: var(--background);
   display: flex;
   flex-direction: column;
-  position: fixed;
-  top: 114px;
+  position: absolute;
+  top: 100%;
   right: 0px;
-  background: var(--background);
+  background: var(--foreground);
+  border: 1px solid var(--background);
+  border-top: none;
   padding: 1rem 2rem 1rem 2rem;
-  border-radius: 25px;
-  border-bottom-right-radius: 0px;
-  border-top-right-radius: 0px;
   width: 400px;
   z-index: 1000;
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
-  visibility: visible;
+  pointer-events: auto;
 }
 
 .menuHeader {
-  font-size: 1.2em;
-  font-weight: bold;
-  padding: 1rem;
+  font-size: 1.4em;
+  padding: 1rem 1rem 1rem 0rem;
   margin: 0rem;
-}
-
-.closeButton {
-  font-family: Arial, Helvetica, sans-serif;
-  font-weight: bold;
-  color: var(--background);
-  background-color: var(--foreground);
-  cursor: pointer;
-}
-
-.controls {
-  list-style-type: none;
 }
 
 .headerSection,
@@ -55,16 +60,21 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid lightgray;
+  border-bottom: 1px solid var(--background);
 }
 
 .headerSection {
   padding-bottom: 0.5rem;
 }
 
-.controlItem,
-.sizeItem {
-  padding: 0.6rem;
+/* Room between each row's content and the divider lines above and below it. */
+.controlSection {
+  padding: 0.5rem 0rem;
+}
+
+.controlItem {
+  font-size: 1.1em;
+  padding: 0.6rem 0.6rem 0.6rem 0rem;
   margin-bottom: 0rem;
 }
 
@@ -75,18 +85,25 @@
   width: 180px;
 }
 
-.sizeItem {
-  font-size: 2.6em;
+/* Close (X), and the font size − and +: white squares with black icons. */
+.iconButton {
+  font-size: 2em;
   color: var(--foreground);
-  padding: 0.8rem;
+  background-color: var(--background);
+  padding: 0.6rem;
   margin: 0.4rem;
-  border-radius: 8px;
-  background-color: lightgray;
+  border-radius: 0;
   cursor: pointer;
+  transition: 0.5s ease-in-out;
+  /* A 1em square, padding inside, as for .accessIcon. */
+  width: 1em;
+  height: 1em;
 }
 
-.sizeItem:hover {
-  border: 1px solid var(--foreground);
+/* The X fills more of its square than − and + do. */
+.closeButton {
+  padding: 0.4rem;
+  margin-right: 0;
 }
 
 .indicators {
@@ -96,40 +113,47 @@
 .indicator {
   font-size: 12px;
   margin: 0.2rem;
-  color: lightgray;
+  color: red;
 }
 
+/* The current font size step: white on red, like the hero carousel's dots. */
 .indicator.active {
-  color: var(--foreground);
+  color: var(--background);
 }
 
+/* Reset: a white square button at the global button's 120px width, with less height. */
 .resetButton {
-  font-family: Arial, Helvetica, sans-serif;
-  font-weight: bold;
-  background-color: lightgray;
+  font-family: var(--copy-bold);
+  font-size: 1.1em;
+  padding: 0.3rem 0.5rem;
+  color: var(--foreground);
+  background-color: var(--background);
+  border-radius: 0;
   align-self: flex-end;
   margin: 1rem 0rem 0.5rem 0rem;
   cursor: pointer;
+  transition: 0.5s ease-in-out;
+}
+
+/* Hover only with a mouse: on a touch screen a tap leaves the hover on, red, until the next tap
+   elsewhere. With a mouse, the button's figure and border fade to red and back (the button stays
+   black), and the menu's buttons turn red like the contact form's Send. */
+@media (hover: hover) and (pointer: fine) {
+  .accessIcon:hover {
+    color: red;
+    border-color: red;
+  }
+
+  .iconButton:hover,
+  .resetButton:hover {
+    background-color: red;
+  }
 }
 
 @media (max-width: 667px) {
-  .accessIcon {
-    background-color: var(--foreground);
-    color: var(--background);
-    font-size: 45px;
-    padding: 0.5rem;
-    top: 34px;
-    right: 80px;
-    width: 45.5px;
-    height: 45.5px;
-    border-radius: 25px;
-    box-shadow: none;
-  }
   .accessMenu {
-    top: 96px;
-    right: 0px;
-    border-radius: 0px;
     width: 100%;
-    border-top: 1px solid lightgray;
+    border-left: none;
+    border-right: none;
   }
 }

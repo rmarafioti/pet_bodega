@@ -38,21 +38,21 @@ root
 │   │   └── setup.js              *clears the NEXT_PUBLIC_EMAILJS_* vars before each test
 │   └── app/
 │       ├── _components/          *all one-time and reusable components
-│       │   ├── AppWrapper.jsx    *Client Component: Navbar, DogIcons, the page content with the accessibility settings applied, Footer
-│       │   ├── accessibility/    *AccessMenu.jsx and Toggle.jsx (commented out in AppWrapper until Step 1b brings the menu back)
+│       │   ├── AppWrapper.jsx    *Client Component: the accessibility settings and menu (handed to Navbar), DogIcons, the page content with the settings applied, Footer
+│       │   ├── accessibility/    *AccessMenu.jsx and Toggle.jsx (real buttons; Navbar renders the menu inside <nav>)
 │       │   ├── forms/            *ContactForm.jsx (EmailJS) and its test
 │       │   ├── DogIcons.jsx      *the two decorative dogs at the page edges
 │       │   ├── FadeInSection.jsx *a section that fades in when scrolled into view
 │       │   ├── GalleryModal.jsx  *the dog gallery's enlarged photo, name and breed, in a <dialog>
-│       │   ├── HeroCarousel.jsx  *the home page's hero carousel: buttons, swipe, arrow keys, dots
+│       │   ├── HeroCarousel.jsx  *the home page's hero carousel: buttons, swipe, arrow keys, dots; the photos slide and loop
 │       │   ├── PhotoGallery.jsx  *the framed dog thumbnails (buttons) and their modal
 │       │   └── ResponsiveImage.jsx *one image, a desktop and a mobile source
 │       ├── _data/
 │       │   ├── photos.js         *the site's own images and the info cards' copy
 │       │   └── site.js           *the site's name, description and production URL (layout metadata)
 │       ├── _fonts/               *the local font files
-│       ├── _hooks/               *client-only UI hooks: usePhotoGallery, useVisibility
-│       ├── _layout/              *Navbar.jsx (full and small navbars; the mobile nav is commented out) and Footer.jsx
+│       ├── _hooks/               *client-only UI hooks: usePhotoGallery, useVisibility, useDismiss (closes a popup on an outside press or Escape)
+│       ├── _layout/              *Navbar.jsx (full and small navbars, the accessibility menu, the phone hamburger menu) and Footer.jsx
 │       ├── _lib/
 │       │   ├── isEmail.js        *the email check
 │       │   └── validateContactMessage.js *the contact form's field checks
@@ -85,9 +85,9 @@ root
 
 These are part of every 3D Web Dev client website. They are restyled per site but never removed without Rich saying so.
 
-- **The accessibility menu** (`_components/accessibility/`): Remove Font Style (a plain system font) and Font Size (four steps), with Reset. This site has no Theme setting: the client chose no dark mode. The menu is commented out in `AppWrapper` today. Step 1b brings it back in the navbar, where it stays visible when the full navbar collapses on scroll.
+- **The accessibility menu** (`_components/accessibility/`): Remove Font Style (a plain system font) and Font Size (four steps), with Reset. This site has no Theme setting: the client chose no dark mode. `AppWrapper` holds the settings and builds the menu; `Navbar` renders it once inside `<nav>`, outside both navbars: a square button at the right end of the link bar, whose panel opens below the bar, so it stays visible when the full navbar collapses on scroll. The button and panel are styled like the rest of this site: angular, black with a thin white border, the info cards' title font (Roc Grotesk medium), red on hover, and a rounded toggle that turns red when on.
 - **The contact form** (`_components/forms/ContactForm.jsx`): full name, email and message, checked in the browser, then a dialog that says the message was sent or failed.
-- **The footer credit:** every client footer reads "Site by 3D Web Dev", linking to `https://3dwebdev.com`. This site's footer still says "Marf Inc."; Step 1b changes it.
+- **The footer credit:** every client footer reads "Site by 3D Web Dev", linking to `https://3dwebdev.com`.
 
 ## The EmailJS exception
 
@@ -110,7 +110,7 @@ Pages and layouts stay Server Components, so they can export `metadata`. `"use c
 No CSS frameworks, no component libraries, no color, font or spacing choices. Styling is owned entirely by Rich. The agent's only layout job is basic structural formatting (flexbox only) to keep content readable. When a fix needs a button where there was an image or a div, cancel the global `button` rule so the look doesn't change (as `.thumbnail_button` does in `photo_gallery.module.css`).
 
 **Never delete what is only off for now:**
-Code, data entries and styles that are unused for the moment are commented out, not deleted, so they can be restored later. Examples are the mobile nav and its state in `Navbar.jsx`, the accessibility menu in `AppWrapper.jsx`, and the extra nav links. Delete something only when Rich asks.
+Code, data entries and styles that are unused for the moment are commented out, not deleted, so they can be restored later. Examples are the extra nav links and their bone separators in `Navbar.jsx`. Delete something only when Rich asks.
 
 ## Patterns and Preferences
 
@@ -159,7 +159,7 @@ A review is read-only. It produces findings; it never edits code. Fixes are thei
 4. **Comments are necessary and true**, and every file keeps an accurate header comment.
 5. **Docs match code:** the architecture tree, `docs/site.md`, Progress, `README.md` and `.env.example` describe what is in the repo.
 6. **The Anti-Patterns still hold:** no exposed secret, static pages, Server Component pages, no aesthetic styling.
-7. **Every state renders:** the carousel (buttons, swipe, keys), the gallery (open and close by mouse and keyboard), and the contact form (a field missing, a bad email, a send failure and a success).
+7. **Every state renders:** the carousel (buttons, swipe, keys), the gallery (open and close by mouse and keyboard), the accessibility menu (open, each setting, Reset and close, by mouse and keyboard, at the top and scrolled), and the contact form (a field missing, a bad email, a send failure and a success).
 8. **Tooling is clean:** `npm test`, `npm run lint`, `npm run format` (no diff) and `npm run build` pass, with every page static, and the PR's CI is green.
 
 ### Output
@@ -219,9 +219,19 @@ When Rich says to commit, first update Progress below to describe the state afte
   - Bug fixes: the fonts' `[object Object]` body class, both lint errors, the small navbar's repeated Social link, gallery thumbnails usable by keyboard, real alt text, the "Bodgea" typo, and the dev-mode LCP warning (the full navbar's header bars, the largest paint on wide screens, load eagerly).
   - The placeholder pages `/AboutUs`, `/OurTeam` and `/featureThree` are removed.
   - Pure cleanup: the site looks and behaves as before. This was checked with a pixel diff of every key state at 1440 px and 390 px, and a behavior comparison against `main`.
+- **Step 1b (`feat/access-menu-footer-credit`, issue #6):**
+  - The accessibility menu is back, in the navbar (`docs/site.md` → Quirks), restyled to the site: angular, black, Roc Grotesk medium, red accents. Remove Font Style works (`.accessible-font` redefines the font variables). The page copy is sized in `em`, so Font Size scales it; headers stay fixed.
+  - The footer reads "Site by 3D Web Dev".
+  - The hero carousel slides and loops (copies of the first and last photo at the ends).
+  - Phones: a one-row navbar (the name, the accessibility button and a hamburger menu; the dogs hidden for now; the right-hand dog in the open menu). Both popups close on an outside press or Escape (`useDismiss`). New hovers apply only with a mouse.
+  - "Send us a message" lands with the form's header in full under the navbar (`scroll-margin-top`: 132px desktop, 68px phones). Baby's and Tinkerbelle's gallery sizes in `_data/photos.js` were wrong and shifted the page as they loaded; fixed.
+  - The old commented-out mobile nav, `mobile_nav.module.css` and the unused carousel `.track`/`.slide` rules are deleted.
+- **Client-kit onboarding (backend `docs/deploy.md` → Onboarding, path B), in progress:**
+  - Step 1 done: the `3dwd-sync` App is installed on this repo.
+  - Step 5, early part: a `main` ruleset requires the `check` status check only. After step 4 adds client-kit's CI, edit it to also require `cms` (it only appears in the list once it has run).
+  - Next: step 2 (a backend session adds `rmarafioti/pet_bodega` to `clients.json`), then steps 3 to 6 as written in `docs/deploy.md`. Quote that doc's steps word for word when walking Rich through them.
 - **Next:**
-  - Step 1b: the accessibility menu back in the navbar, and the footer credit "Site by 3D Web Dev".
-  - Then client-kit onboarding (backend `docs/deploy.md` → Onboarding, path B).
+  - A contact button on the left of the phone navbar (Rich's "north star" contact button).
   - Then issue #4 (phase two): new pages `/contact-us` and `/meet-us`, the grooming form, the revised nav links and review, and the contact form moved to the CMS and Resend.
 - **CMS:** Rich creates the website in the CMS (API key, webhook secret, `media_folder`) once the client confirms which email the site owner account uses.
 

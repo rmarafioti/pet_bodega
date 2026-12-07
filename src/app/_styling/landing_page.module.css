@@ -89,9 +89,11 @@
   text-transform: none;
 }
 
+/* In em, so the accessibility menu's font size setting scales it: 1em is the page text's 20px
+   at the default size. */
 .copy {
   font-family: var(--copy-light);
-  font-size: 20px;
+  font-size: 1em;
   text-transform: none;
   display: flex;
   flex-direction: column;
@@ -134,9 +136,10 @@
   width: 1100px;
 }
 
+/* In em, as for .copy: 18px at the default size. */
 .reviews p {
   font-family: var(--copy-light);
-  font-size: 18px;
+  font-size: 0.9em;
   width: 300px;
   line-height: 2;
 }
@@ -223,7 +226,7 @@
 
   .reviews p {
     padding-bottom: 2rem;
-    font-size: 20px;
+    font-size: 1em;
     line-height: 1.4;
   }
 

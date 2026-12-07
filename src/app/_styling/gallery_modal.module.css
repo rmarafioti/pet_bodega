@@ -51,8 +51,10 @@
   display: flex;
 }
 
+/* In em, so the accessibility menu's font size setting scales the name and breed: 0.9em is 18px
+   at the page text's default 20px. */
 .stat p {
-  font-size: 18px;
+  font-size: 0.9em;
   color: var(--background);
   padding-right: 1rem;
 }

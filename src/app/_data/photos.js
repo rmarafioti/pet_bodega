@@ -8,13 +8,6 @@ export const navBarDogOne = {
   alt: "",
 };
 
-export const navBarMobileDogTwo = {
-  src: "https://res.cloudinary.com/dzpne110u/image/upload/v1779634088/pet_bodega/assets/pattern%20icons/bambino_head_darkBG_tr87as.svg",
-  height: 155,
-  width: 156,
-  alt: "",
-};
-
 export const two_box_header = {
   src: "https://res.cloudinary.com/dzpne110u/image/upload/v1780937547/pet_bodega/assets/6-8-26/2box_header_ez2a1p.svg",
   height: 124,
@@ -195,8 +188,8 @@ export const pictureFrames = [
     alt: "Baby, a Pomeranian",
     thumbnail: {
       src: "https://res.cloudinary.com/dzpne110u/image/upload/v1790871896/pet_bodega/assets/10-1-26/dog_08_frame_y4aczg.png",
-      width: 915,
-      height: 993,
+      width: 983,
+      height: 1164,
     },
     enlarged: {
       src: "https://res.cloudinary.com/dzpne110u/image/upload/v1790871896/pet_bodega/assets/10-1-26/dog_08_cp37ic.jpg",
@@ -275,8 +268,8 @@ export const pictureFrames = [
     alt: "Tinkerbelle, a Basset Hound",
     thumbnail: {
       src: "https://res.cloudinary.com/dzpne110u/image/upload/v1791039743/pet_bodega/assets/10-3-26/dog%20images%20full%20set/dog_06_frame_qkc5xf.png",
-      width: 1167,
-      height: 925,
+      width: 915,
+      height: 992,
     },
     enlarged: {
       src: "https://res.cloudinary.com/dzpne110u/image/upload/v1791039739/pet_bodega/assets/10-3-26/dog%20images%20full%20set/dog_06_xefvjn.jpg",

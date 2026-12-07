@@ -1,9 +1,22 @@
+/* overflow: hidden clips the strip to one photo. */
 .section {
   position: relative;
+  overflow: hidden;
   display: flex;
   justify-content: center;
   touch-action: pan-y;
   width: 100vw;
+}
+
+/* All the photos in one row; HeroCarousel moves it one photo width per step. */
+.strip {
+  display: flex;
+  width: 100%;
+  transition: transform 0.9s ease-in-out;
+}
+
+.strip_slide {
+  flex: 0 0 100%;
 }
 
 .photo {
@@ -51,22 +64,5 @@
   .prev_button,
   .next_button {
     display: none;
-  }
-
-  .track {
-    display: flex;
-    width: 100%;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none; /* hide scrollbar in Firefox */
-  }
-
-  .track::-webkit-scrollbar {
-    display: none; /* hide scrollbar in Chrome/Safari */
-  }
-
-  .slide {
-    flex: 0 0 100%;
-    scroll-snap-align: center;
   }
 }

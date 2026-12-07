@@ -1,5 +1,5 @@
 // The site footer, on every page: the shop's name, address, phone and Instagram, its opening
-// hours, the header bar and the copyright line.
+// hours, the header bar and the 3D Web Dev credit.
 import Image from "next/image";
 
 import { two_box_header } from "@/app/_data/photos";
@@ -51,7 +51,17 @@ export default function Footer() {
         alt={two_box_header.alt}
         className={styles.footer_banner}
       />
-      <p>&copy; {new Date().getFullYear()} Marf Inc. All rights reserved.</p>
+      <p>
+        Site by{" "}
+        <a
+          href="https://3dwebdev.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          3D Web Dev
+        </a>{" "}
+        copyright {new Date().getFullYear()}
+      </p>
     </footer>
   );
 }

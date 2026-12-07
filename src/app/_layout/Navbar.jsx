@@ -1,11 +1,14 @@
 // The site navbar, on every page. The full navbar (header bars, the two dogs, the name and the
 // links) shows at the top of the page; once the visitor scrolls past 15% of the window it hides
 // and the small navbar shows. Hash links scroll smoothly to their section on the home page.
-// The mobile navigation and its menu are commented out until they come back.
+// The accessibility menu (built by AppWrapper) is rendered once, directly inside <nav> and outside
+// both navbars, so the scroll classes never hide it and it stays open when the full navbar
+// collapses. Its slot pins it to the right end of the link bar, the bottom row of either navbar.
+// On phones the bar's links move into a hamburger menu, beside the accessibility menu in the same
+// slot; it opens below the bar and closes on a link, a press outside it or Escape.
 "use client";
 
-import { useEffect, useState } from "react";
-// import { usePathname } from "next/navigation"; // for the commented-out mobile menu
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -15,18 +18,18 @@ import {
   boneIcon,
   two_box_header,
   one_box_header,
-  // navBarMobileDogTwo, // for the commented-out mobile nav
 } from "@/app/_data/photos";
+import { useDismiss } from "@/app/_hooks/useDismiss";
 
 /* naming conventions to define responsive design*/
 import pc from "@/app/_styling/navbar.module.css";
-// import mobile from "@/app/_styling/mobile_nav.module.css"; // for the commented-out mobile nav
 
-export default function Navbar() {
+export default function Navbar({ accessMenu }) {
+  const menuRef = useRef(null);
   const [isScrolled, setIsScrolled] = useState(false);
-  // The mobile menu's state, for the commented-out mobile nav:
-  // const [menuOpen, setMenuOpen] = useState(false);
-  // const pathname = usePathname();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  useDismiss(menuRef, isMenuOpen, closeMenu);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -37,14 +40,15 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Closes the mobile menu on navigation, for the commented-out mobile nav:
-  // useEffect(() => {
-  //   setMenuOpen(false);
-  // }, [pathname]);
+  function closeMenu() {
+    setIsMenuOpen(false);
+  }
 
-  // const toggleMenu = () => {
-  //   setMenuOpen(!menuOpen);
-  // };
+  // A menu link closes the menu, then scrolls like the bar's links.
+  function handleMenuLinkClick(e) {
+    closeMenu();
+    handleClick(e);
+  }
 
   function handleClick(e) {
     const href = e.currentTarget.getAttribute("href");
@@ -67,220 +71,242 @@ export default function Navbar() {
   ];
 
   return (
-    <>
-      <nav>
-        <div
-          className={`${pc.base_navbar_container} ${isScrolled ? pc.hide_on_scroll : ""}`}
+    <nav>
+      <div
+        className={`${pc.base_navbar_container} ${isScrolled ? pc.hide_on_scroll : ""}`}
+      >
+        <Link
+          href="/"
+          className={`${pc.base_header} ${isMenuOpen ? pc.menu_open : ""}`}
         >
-          <Link href="/" className={pc.base_header}>
+          <Image
+            src={two_box_header.src}
+            height={two_box_header.height}
+            width={two_box_header.width}
+            alt={two_box_header.alt}
+            className={pc.two_box_header}
+            // Above the fold, and the largest paint on wide screens: load it right away.
+            loading="eager"
+          />
+          <div className={pc.lock_up_container}>
             <Image
-              src={two_box_header.src}
-              height={two_box_header.height}
-              width={two_box_header.width}
-              alt={two_box_header.alt}
-              className={pc.two_box_header}
-              // Above the fold, and the largest paint on wide screens: load it right away.
-              loading="eager"
+              src={dogBookEndOne.src}
+              height={dogBookEndOne.height}
+              width={dogBookEndOne.width}
+              alt={dogBookEndOne.alt}
+              className={pc.dog_icon_left}
             />
-            <div className={pc.lock_up_container}>
-              <Image
-                src={dogBookEndOne.src}
-                height={dogBookEndOne.height}
-                width={dogBookEndOne.width}
-                alt={dogBookEndOne.alt}
-                className={pc.dog_icon_left}
-              />
-              <div className={pc.info_container}>
-                <p className={pc.title}>The Pet Bodega</p>
-                <p className={pc.information}>
-                  Family Owned in Mount Prospect, IL Since 2005
-                </p>
-              </div>
+            <div className={pc.info_container}>
+              <p className={pc.title}>The Pet Bodega</p>
+              <p className={pc.information}>
+                Family Owned in Mount Prospect, IL Since 2005
+              </p>
+            </div>
+            <Image
+              src={dogBookEndTwo.src}
+              height={dogBookEndTwo.height}
+              width={dogBookEndTwo.width}
+              alt={dogBookEndTwo.alt}
+              className={pc.dog_icon_right}
+            />
+          </div>
+          <Image
+            src={two_box_header.src}
+            height={two_box_header.height}
+            width={two_box_header.width}
+            alt={two_box_header.alt}
+            className={pc.two_box_header}
+            // Above the fold, and the largest paint on wide screens: load it right away.
+            loading="eager"
+          />
+        </Link>
+        <div className={pc.link_container}>
+          <a href="tel:+18472228005" className={pc.phone_number}>
+            Call us
+          </a>
+          <Image
+            src={boneIcon.src}
+            height={boneIcon.height}
+            width={boneIcon.width}
+            alt={boneIcon.alt}
+            className={pc.bone_icon}
+          />
+          {links
+            .filter((link) => link.href)
+            .map(({ href, label }, index, array) => (
+              <span key={href} className={pc.nav_link_group}>
+                <Link href={href} onClick={handleClick} className={pc.nav_link}>
+                  {label}
+                </Link>
+                {/*{index < array.length - 1 && (
+                    <Image
+                      src={boneIcon.src}
+                      height={boneIcon.height}
+                      width={boneIcon.width}
+                      alt={boneIcon.alt}
+                      className={pc.bone_icon}
+                    />
+                  )}*/}
+              </span>
+            ))}
+          <Image
+            src={boneIcon.src}
+            height={boneIcon.height}
+            width={boneIcon.width}
+            alt={boneIcon.alt}
+            className={pc.bone_icon}
+          />
+          <a
+            href="https://www.instagram.com/the.pet.bodega/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={pc.ig_link}
+          >
+            Social
+          </a>
+        </div>
+      </div>
+
+      {/* smaller nav bar for desktop view */}
+      <div
+        className={`${pc.small_nav_container} ${!isScrolled ? pc.hide_until_scroll : ""}`}
+      >
+        <Link href="/" className={pc.small_nav_header}>
+          <Image
+            src={one_box_header.src}
+            height={one_box_header.height}
+            width={one_box_header.width}
+            alt={one_box_header.alt}
+            className={pc.one_box_header}
+          />
+          <p className={pc.title_small}>The Pet Bodega</p>
+          <Image
+            src={one_box_header.src}
+            height={one_box_header.height}
+            width={one_box_header.width}
+            alt={one_box_header.alt}
+            className={pc.one_box_header}
+          />
+        </Link>
+        <div className={pc.link_container}>
+          <a href="tel:+18472228005" className={pc.phone_number}>
+            Call us
+          </a>
+          <Image
+            src={boneIcon.src}
+            height={boneIcon.height}
+            width={boneIcon.width}
+            alt={boneIcon.alt}
+            className={pc.bone_icon}
+          />
+          {links
+            .filter((link) => link.href)
+            .map(({ href, label }, index, array) => (
+              <span key={href} className={pc.nav_link_group}>
+                <Link href={href} className={pc.nav_link}>
+                  {label}
+                </Link>
+                {/*{index < array.length - 1 && (
+                    <Image
+                      src={boneIcon.src}
+                      height={boneIcon.height}
+                      width={boneIcon.width}
+                      alt={boneIcon.alt}
+                      className={pc.bone_icon}
+                    />
+                  )}*/}
+              </span>
+            ))}
+          <Image
+            src={boneIcon.src}
+            height={boneIcon.height}
+            width={boneIcon.width}
+            alt={boneIcon.alt}
+            className={pc.bone_icon}
+          />
+          <a
+            href="https://www.instagram.com/the.pet.bodega/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={pc.ig_link}
+          >
+            Social
+          </a>
+        </div>
+      </div>
+
+      <div className={pc.controls_slot}>
+        {accessMenu}
+        <div ref={menuRef} className={pc.menu_group}>
+          <button
+            type="button"
+            className={pc.menu_button}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="nav-menu"
+          >
+            {/* Three bars that turn into an X when the menu opens (navbar.module.css). */}
+            <span
+              className={`${pc.bars} ${isMenuOpen ? pc.bars_open : ""}`}
+              aria-hidden="true"
+            >
+              <span className={pc.bar} />
+              <span className={pc.bar} />
+              <span className={pc.bar} />
+            </span>
+          </button>
+          <div
+            id="nav-menu"
+            className={`${pc.nav_menu} ${isMenuOpen ? pc.open : ""}`}
+          >
+            <ul className={pc.menu_links}>
+              <li>
+                <a
+                  href="tel:+18472228005"
+                  className={pc.menu_link}
+                  onClick={closeMenu}
+                >
+                  Call us
+                </a>
+              </li>
+              {links
+                .filter((link) => link.href)
+                .map(({ href, label }) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      onClick={handleMenuLinkClick}
+                      className={pc.menu_link}
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              <li>
+                <a
+                  href="https://www.instagram.com/the.pet.bodega/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={pc.menu_link}
+                  onClick={closeMenu}
+                >
+                  Social
+                </a>
+              </li>
+            </ul>
+            {/* The right-hand dog, hidden from the bar on phones, spans the menu's height. */}
+            <div className={pc.menu_dog}>
               <Image
                 src={dogBookEndTwo.src}
                 height={dogBookEndTwo.height}
                 width={dogBookEndTwo.width}
                 alt={dogBookEndTwo.alt}
-                className={pc.dog_icon_right}
               />
             </div>
-            <Image
-              src={two_box_header.src}
-              height={two_box_header.height}
-              width={two_box_header.width}
-              alt={two_box_header.alt}
-              className={pc.two_box_header}
-              // Above the fold, and the largest paint on wide screens: load it right away.
-              loading="eager"
-            />
-          </Link>
-          <div className={pc.link_container}>
-            <a href="tel:+18472228005" className={pc.phone_number}>
-              Call us
-            </a>
-            <Image
-              src={boneIcon.src}
-              height={boneIcon.height}
-              width={boneIcon.width}
-              alt={boneIcon.alt}
-              className={pc.bone_icon}
-            />
-            {links
-              .filter((link) => link.href)
-              .map(({ href, label }, index, array) => (
-                <span key={href} className={pc.nav_link_group}>
-                  <Link
-                    href={href}
-                    onClick={handleClick}
-                    className={pc.nav_link}
-                  >
-                    {label}
-                  </Link>
-                  {/*{index < array.length - 1 && (
-                    <Image
-                      src={boneIcon.src}
-                      height={boneIcon.height}
-                      width={boneIcon.width}
-                      alt={boneIcon.alt}
-                      className={pc.bone_icon}
-                    />
-                  )}*/}
-                </span>
-              ))}
-            <Image
-              src={boneIcon.src}
-              height={boneIcon.height}
-              width={boneIcon.width}
-              alt={boneIcon.alt}
-              className={pc.bone_icon}
-            />
-            <a
-              href="https://www.instagram.com/the.pet.bodega/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={pc.ig_link}
-            >
-              Social
-            </a>
           </div>
         </div>
-
-        {/* smaller nav bar for desktop view */}
-        <div
-          className={`${pc.small_nav_container} ${!isScrolled ? pc.hide_until_scroll : ""}`}
-        >
-          <Link href="/" className={pc.small_nav_header}>
-            <Image
-              src={one_box_header.src}
-              height={one_box_header.height}
-              width={one_box_header.width}
-              alt={one_box_header.alt}
-              className={pc.one_box_header}
-            />
-            <p className={pc.title_small}>The Pet Bodega</p>
-            <Image
-              src={one_box_header.src}
-              height={one_box_header.height}
-              width={one_box_header.width}
-              alt={one_box_header.alt}
-              className={pc.one_box_header}
-            />
-          </Link>
-          <div className={pc.link_container}>
-            <a href="tel:+18472228005" className={pc.phone_number}>
-              Call us
-            </a>
-            <Image
-              src={boneIcon.src}
-              height={boneIcon.height}
-              width={boneIcon.width}
-              alt={boneIcon.alt}
-              className={pc.bone_icon}
-            />
-            {links
-              .filter((link) => link.href)
-              .map(({ href, label }, index, array) => (
-                <span key={href} className={pc.nav_link_group}>
-                  <Link href={href} className={pc.nav_link}>
-                    {label}
-                  </Link>
-                  {/*{index < array.length - 1 && (
-                    <Image
-                      src={boneIcon.src}
-                      height={boneIcon.height}
-                      width={boneIcon.width}
-                      alt={boneIcon.alt}
-                      className={pc.bone_icon}
-                    />
-                  )}*/}
-                </span>
-              ))}
-            <Image
-              src={boneIcon.src}
-              height={boneIcon.height}
-              width={boneIcon.width}
-              alt={boneIcon.alt}
-              className={pc.bone_icon}
-            />
-            <a
-              href="https://www.instagram.com/the.pet.bodega/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={pc.ig_link}
-            >
-              Social
-            </a>
-          </div>
-        </div>
-
-        {/* mobile navigation menu below */}
-        {/*<div className={pc.mobile_nav}>
-          <div>
-            <Image
-              src={navBarMobileDogTwo.src}
-              height={navBarMobileDogTwo.height}
-              width={navBarMobileDogTwo.width}
-              alt={navBarMobileDogTwo.alt}
-              className={pc.navbar_mobile_dog_one}
-            />
-          </div>
-          <button>
-            <a href="tel:+18472228005" className={pc.book_now}>
-              BOOK NOW
-            </a>
-          </button>
-          {/*<Link href="/" className={pc.nav_link}>
-            Home
-          </Link>*/}
-        {/*hamburger menu*/}
-        {/*<div id={mobile.hamMenuContainer} onClick={toggleMenu}>
-            <div
-              className={`${mobile.menuButtonBurger} ${
-                menuOpen ? mobile.open : ""
-              }`}
-            ></div>
-          </div>
-        </div>*/}
-      </nav>
-
-      {/* mobile menu */}
-      {/*<menu
-        className={`${pc.menu} ${menuOpen ? pc.active : ""}`}
-        aria-label="Mobile Navigation"
-      >
-        {links
-          .filter((link) => link.href !== "/")
-          .map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              role="heading"
-              className={mobile.nav_link}
-            >
-              {label}
-            </Link>
-          ))}
-      </menu>*/}
-    </>
+      </div>
+    </nav>
   );
 }
