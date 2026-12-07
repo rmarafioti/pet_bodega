@@ -1,6 +1,7 @@
 // State for a set of photos shown one at a time: which photo is current, next and previous
-// (wrapping around at either end), and whether its modal is open. Used by the hero carousel and
-// the dog photo gallery, with the site's own photos from _data/photos.js.
+// (wrapping around at either end), and whether its modal is open. Used by the dog photo gallery,
+// with the site's own photos from _data/photos.js. (The hero carousel keeps its own position, for
+// its looping slide.)
 import { useState } from "react";
 
 export function usePhotoGallery(photos) {

@@ -34,6 +34,15 @@ body {
   font-size: 1rem;
 }
 
+/* Remove Font Style (the accessibility menu): a plain system font for the page content. The CSS
+   modules set their fonts through these variables, so they are redefined here too. */
+.accessible-font {
+  --main-font: Arial, Verdana, sans-serif;
+  --copy-light: Arial, Verdana, sans-serif;
+  --copy-bold: Arial, Verdana, sans-serif;
+  font-family: Arial, Verdana, sans-serif;
+}
+
 h1 {
   font-size: 2.5em;
   margin-bottom: 2rem;
@@ -139,9 +148,10 @@ button {
     width: 100%;
     font-size: 0.8rem;
   }
+  /* The top padding is the phone navbar's height (one 68px row), so the page starts under it. */
   main {
     width: 100%;
-    padding: 5.6rem 1rem 0rem 1rem;
+    padding: 4.25rem 1rem 0rem 1rem;
   }
   form {
     width: 100%;

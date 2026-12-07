@@ -1,14 +1,22 @@
 // One image with a desktop and a mobile source. next/image's getImageProps builds both, and a
-// <picture> lets the browser pick by screen width. Used by the hero carousel.
+// <picture> lets the browser pick by screen width. Used by the hero carousel. A preloaded image
+// gets a <link rel="preload"> in the <head>; any other loads eagerly, so it is ready before it is
+// shown.
 import { getImageProps } from "next/image";
 
 import styles from "@/app/_styling/responsive_image.module.css";
 
 const MOBILE_QUERY = "(max-width: 800px)";
 
-export default function ResponsiveImage({ photoData, className = "" }) {
+export default function ResponsiveImage({
+  photoData,
+  isPreloaded = true,
+  className = "",
+}) {
   const { desktop, mobile, alt } = photoData;
-  const sharedProps = { alt, preload: true };
+  const sharedProps = isPreloaded
+    ? { alt, preload: true }
+    : { alt, loading: "eager" };
 
   const {
     props: { srcSet: mobileSrcSet },

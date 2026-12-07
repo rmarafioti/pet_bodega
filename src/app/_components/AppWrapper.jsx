@@ -1,13 +1,13 @@
-// Around every page: the navbar, the dogs at the page edges, the page content with the visitor's
-// accessibility settings applied (plain font, font size), and the footer. The accessibility menu
-// that changes the settings is commented out until it comes back (Step 1b).
+// Around every page: holds the visitor's accessibility settings (plain font, font size), builds
+// the accessibility menu and hands it to the navbar, and applies the settings to the page
+// content between the navbar (with the dogs at the page edges) and the footer.
 "use client";
 
 import { useState } from "react";
 import { Outfit } from "next/font/google";
 
+import AccessMenu from "@/app/_components/accessibility/AccessMenu";
 import DogIcons from "@/app/_components/DogIcons";
-// import AccessMenu from "@/app/_components/accessibility/AccessMenu"; // comes back in Step 1b
 import Footer from "@/app/_layout/Footer";
 import Navbar from "@/app/_layout/Navbar";
 
@@ -16,59 +16,59 @@ const outfit = Outfit({
   subsets: ["latin"],
 });
 
-export default function AppWrapper({ children }) {
-  // No theme setting: the site has no dark mode, by the client's choice.
-  const [accessibility, setAccessibility] = useState({
-    isRemoveFontStyle: false,
-    fontSizeAdjust: 1,
-  });
+const MIN_FONT_SIZE_ADJUST = 1;
+const MAX_FONT_SIZE_ADJUST = 2.5;
+// No theme setting: the site has no dark mode, by the client's choice.
+const DEFAULT_SETTINGS = {
+  isRemoveFontStyle: false,
+  fontSizeAdjust: MIN_FONT_SIZE_ADJUST,
+};
 
-  const adjustFontSize = (increment) => {
-    setAccessibility((prev) => ({
+export default function AppWrapper({ children }) {
+  const [settings, setSettings] = useState(DEFAULT_SETTINGS);
+
+  function toggleRemoveFontStyle() {
+    setSettings((prev) => ({
+      ...prev,
+      isRemoveFontStyle: !prev.isRemoveFontStyle,
+    }));
+  }
+
+  function adjustFontSize(increment) {
+    setSettings((prev) => ({
       ...prev,
       fontSizeAdjust: Math.max(
-        1,
-        Math.min(2.5, prev.fontSizeAdjust + increment),
+        MIN_FONT_SIZE_ADJUST,
+        Math.min(MAX_FONT_SIZE_ADJUST, prev.fontSizeAdjust + increment),
       ),
     }));
-  };
+  }
 
-  const toggleSetting = (key) => {
-    setAccessibility((prev) => ({
-      ...prev,
-      [key]: !prev[key],
-    }));
-  };
+  function resetSettings() {
+    setSettings(DEFAULT_SETTINGS);
+  }
 
-  const resetAccessibility = () => {
-    setAccessibility({
-      isRemoveFontStyle: false,
-      fontSizeAdjust: 1,
-    });
-  };
+  const accessMenu = (
+    <AccessMenu
+      isRemoveFontStyle={settings.isRemoveFontStyle}
+      fontSizeAdjust={settings.fontSizeAdjust}
+      toggleRemoveFontStyle={toggleRemoveFontStyle}
+      adjustFontSize={adjustFontSize}
+      resetSettings={resetSettings}
+    />
+  );
 
   return (
     <>
-      <Navbar />
+      <Navbar accessMenu={accessMenu} />
       <DogIcons />
-      {/*<AccessMenu
-        accessibility={accessibility}
-        toggleSetting={toggleSetting}
-        adjustFontSize={adjustFontSize}
-        resetAccessibility={resetAccessibility}
-      />*/}
       <article
-        className={`
-          appContainer
-          ${
-            accessibility.isRemoveFontStyle
-              ? "accessible-font"
-              : outfit.className
-          }
-        `}
-        style={{
-          fontSize: `${1 + 0.25 * accessibility.fontSizeAdjust}rem`,
-        }}
+        className={`appContainer ${
+          settings.isRemoveFontStyle ? "accessible-font" : outfit.className
+        }`}
+        // This site's formula: the four font size steps (1, 1.5, 2, 2.5) give 1.25rem (the
+        // default), 1.375rem, 1.5rem and 1.625rem.
+        style={{ fontSize: `${1 + 0.25 * settings.fontSizeAdjust}rem` }}
       >
         {children}
       </article>

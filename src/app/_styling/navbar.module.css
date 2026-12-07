@@ -128,18 +128,136 @@
   text-decoration: none;
 }
 
-.navbar_mobile_dog_one {
-  height: 70px;
-  width: auto;
-}
-
-.mobile_nav,
-.menu {
-  display: none;
-}
-
 .hide_until_scroll {
   display: none;
+}
+
+/* The controls' slot (Navbar.jsx): the accessibility menu, and on phones the hamburger. The link
+   bar is the bottom row of both navbars, so pinning the slot to the nav's bottom-right puts the
+   buttons at the right end of the bar, centered on the bar's 65px above its 4px red border. The
+   slot spans the nav's width, so the menus open from the bottom of the nav (full width on
+   phones). The slot lets clicks through to the links under it. */
+.controls_slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  /* Centers the 40px accessibility button on the bar. */
+  padding: 0 2rem calc(4px + (65px - 40px) / 2) 0;
+  pointer-events: none;
+}
+
+/* The hamburger and its menu. Not positioned, so the menu opens from the slot's bottom. */
+.menu_group {
+  display: flex;
+}
+
+/* The hamburger: shown on phones only. A 45.5px square (a comfortable tap target), instead of the
+   global button width. */
+.menu_button {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  width: 45.5px;
+  height: 45.5px;
+  padding: 0;
+  margin-left: 1rem;
+  background: none;
+  border-radius: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* Three bars, 10px apart from centre to centre. */
+.bars {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 25px;
+  height: 23px;
+}
+
+.bar {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: var(--background);
+  transition:
+    transform 0.5s ease,
+    opacity 0.5s ease,
+    background-color 0.5s ease-in-out;
+}
+
+/* Red on hover, fading in and out like the accessibility button. Only with a mouse, so a tap on a
+   phone doesn't leave the bars red. */
+@media (hover: hover) and (pointer: fine) {
+  .menu_button:hover .bar {
+    background-color: red;
+  }
+}
+
+/* Open: the top and bottom bars meet in the middle and cross, and the middle bar fades out. */
+.bars_open .bar:nth-child(1) {
+  transform: translateY(10px) rotate(45deg);
+}
+.bars_open .bar:nth-child(2) {
+  opacity: 0;
+}
+.bars_open .bar:nth-child(3) {
+  transform: translateY(-10px) rotate(-45deg);
+}
+
+/* The hamburger menu: hidden until opened on a phone, then a black panel under the bar, the links
+   in a column on the left and the dog on the right. While it's open, the bar's red rule moves to
+   the bottom of the menu (the phone styles below). */
+.nav_menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: var(--foreground);
+  border-bottom: 4px solid red;
+  pointer-events: auto;
+}
+
+/* The dog spans the links' height: three 60px links (28px line + 2 × 16px padding), less the dog's
+   own 1rem padding above and below. Its width follows its aspect
+   ratio; on the narrowest phones it gives up width to the links and scales down inside its box. */
+.menu_dog {
+  display: flex;
+  min-width: 0;
+  padding: 1rem 1rem 1rem 0.25rem;
+}
+
+.menu_dog img {
+  height: calc(3 * 60px - 2rem);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Never narrower than its longest link, so each link stays on one line. */
+.menu_links {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+}
+
+.menu_link {
+  display: block;
+  font-family: var(--main-font);
+  font-size: 18px;
+  line-height: 28px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--background);
+  padding: 1rem 0.75rem;
 }
 
 @media (min-width: 668px) {
@@ -156,90 +274,52 @@
     display: none;
   }
 
+  /* One row on phones: the name on the left, the accessibility button and the hamburger on the
+     right (the controls' slot), and the link bar's red rule along the bottom. 64px above the 4px
+     rule, the height the controls' slot is centered on. */
   .base_header {
+    justify-content: flex-start;
     background-color: var(--foreground);
-    padding-top: 1rem;
-  }
-
-  .dog_icon_right,
-  .dog_icon_left {
-    height: 50px;
-  }
-
-  .dog_icon_right {
-    margin-right: 0.5rem;
-  }
-
-  .dog_icon_left {
-    margin-left: 1rem;
-  }
-
-  .title {
-    color: var(--background);
-    font-size: 28px;
-  }
-
-  .link_container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-transform: uppercase;
-    color: var(--background);
-    background-color: var(--foreground);
-    padding: 1rem;
-    width: 100vw;
+    height: 68px;
+    padding: 0rem 1rem;
     border-bottom: 4px solid red;
   }
 
-  .nav_link_group {
-    display: flex;
-    align-items: center;
+  /* The two dogs are hidden on phones for now, to keep the bar to one row. */
+  .dog_icon_right,
+  .dog_icon_left {
+    display: none;
   }
 
-  .nav_link,
-  .phone_number,
-  .ig_link {
-    text-decoration: none;
-    font-size: 15px;
-    padding: 0rem 0.8rem 0rem 0.8rem;
-    transition: 0.5s ease-in-out;
-  }
-
-  .nav_link:hover,
-  .phone_number:hover,
-  .ig_link:hover {
-    color: inherit;
-  }
-
-  /*.mobile_nav {
-    background-color: var(--foreground);
+  /* Scales with the screen, up to its 28px, so it fits beside the two buttons down to 320px. */
+  .title {
     color: var(--background);
+    font-size: min(28px, 6.5vw);
+  }
+
+  /* The bar's links are in the hamburger menu, so the link bar is hidden. */
+  .link_container {
+    display: none;
+  }
+
+  /* Closer to the edge on phones, where the bar holds only the two buttons, and centered on the
+     taller 45.5px hamburger. */
+  .controls_slot {
+    padding-right: 0.5rem;
+    padding-bottom: calc(4px + (64px - 45.5px) / 2);
+  }
+
+  .menu_button {
     display: flex;
-    width: 100vw;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.5rem 1rem 0.5rem 1rem;
-    z-index: 1000;
   }
 
-  .book_now {
-    text-decoration: none;
-  }
-
-  /* mobile menu */
-
-  /*.menu {
-    width: 100%;
-    background-color: var(--background);
-    border-top: 1px solid lightgray;
-  }
-
-  .menu.active {
+  .nav_menu.open {
     display: flex;
-    position: fixed;
-    flex-direction: column;
-    text-align: center;
-    height: 39vh;
-    z-index: 1000;
-  }*/
+  }
+
+  /* With the menu open, the bar's rule turns black (the bar keeps its height), and the menu's red
+     rule below it takes over. */
+  .base_header.menu_open {
+    border-bottom-color: var(--foreground);
+  }
 }
