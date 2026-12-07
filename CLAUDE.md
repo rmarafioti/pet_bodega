@@ -1,5 +1,6 @@
 # CLAUDE.md — The Pet Bodega
 
+@docs/cms/client-website.md
 @docs/site.md
 
 **Never commit without Rich's approval.** Every `git commit` (and so every push and PR) waits until Rich has reviewed the change and explicitly said to commit. Approving a plan is not approval to commit. Build and verify, then stop and ask.
@@ -8,7 +9,7 @@
 
 The Pet Bodega's website (`https://www.thepetbodegamp.com`): a family-owned pet shop in Mount Prospect, IL. The site is one static home page with a hero carousel, the shop's four services, a dog photo gallery, reviews and a contact form. The shop's owners don't manage any content in the 3D Web Dev Headless CMS yet. Everything on the site (pages, layout, styling, copy and the image list) lives in this repo.
 
-The site is built from `rmarafioti/frontend_scaffold`, the template every 3D Web Dev client website starts from, but it predates the template's current form. It was brought up to the template's standards in the `chore/scaffold-standards` branch. Next, it is onboarded to `rmarafioti/client-kit` (backend `docs/deploy.md` → Onboarding a client website, path B). That adds `docs/cms/`, the `@docs/cms/client-website.md` import above, the CMS Integration section and the full CI.
+The site is built from `rmarafioti/frontend_scaffold`, the template every 3D Web Dev client website starts from, but it predates the template's current form. It was brought up to the template's standards in the `chore/scaffold-standards` branch. It is onboarded to `rmarafioti/client-kit` (backend `docs/deploy.md` → Onboarding a client website, path B): `docs/cms/` is synced from it and imported above, and CI checks the folder matches client-kit. The site uses no CMS abilities yet; the contact form moves to the CMS in issue #4 (The CMS Integration below).
 
 This site has no login, no database, no user accounts and no stored user data.
 
@@ -28,6 +29,7 @@ This site's details (URL, Vercel project, image folder, pages, the contact form)
 - Icons: `react-icons`
 - Testing: Vitest
 - Hosting: Vercel, in 3DWD's Vercel Pro team
+- CMS: none yet; `docs/cms/` is synced from client-kit for when the site uses it
 
 ## Project Architecture
 
@@ -62,10 +64,11 @@ root
 │       └── page.js               *home page
 ├── public/                       *the favicon
 ├── docs/
+│   ├── cms/                      *the shared CMS docs, synced unchanged from client-kit, never edited here
 │   └── site.md                   *this site's details, the abilities it uses, its quirks
 ├── .github/
 │   └── workflows/
-│       └── ci.yml                *the check job (lint, Prettier check, test, build); the full client-kit template replaces it at onboarding
+│       └── ci.yml                *copied unchanged from client-kit's templates/ci.yml: the cms drift-check job plus the check job (lint, Prettier check, test, build)
 ├── .env.example                  *the NEXT_PUBLIC_EMAILJS_* names, empty values
 ├── .gitignore                    *create-next-app's, plus !.env.example so the example is committed
 ├── .prettierignore               *docs/cms/, so npm run format never reformats the synced docs
@@ -80,6 +83,16 @@ root
 ```
 
 *Folders prefixed with an underscore are excluded from routing. Every tested file has its `*.test.js` next to it.
+
+## The CMS Integration
+
+`docs/cms/` is the source of truth for everything between this site and the CMS. Follow it exactly. `client-website.md` is the base (env vars, the API, `cmsFetch()`, images, the revalidate route, the Next.js version check, testing) and is imported above. Each ability has its own doc beside it (`posts.md`, `galleries.md`, `staff-profiles.md`, `contact.md`), read when the work touches that ability. `docs/site.md` says which abilities this site uses: none yet. So the site has no `cmsFetch()`, no `/api/revalidate` route and no `HEADLESS_CMS_*` vars yet. They are built from `docs/cms/` once the site has a CMS website, starting with the contact form (`contact.md`) in issue #4.
+
+- **`docs/cms/` is synced from the client-kit repo and never edited here, not even a typo.** Every client website gets the same copy. Its facts come from the CMS backend's docs, and the backend's Documentation Sync keeps client-kit in step. If something in it looks wrong or out of date, tell Rich, and the backend session fixes it in client-kit.
+- **Sync pull requests:** client-kit's Sync workflow opens a PR from `3dwd-sync[bot]` (branch `3dwd-sync/…`) whenever `docs/cms/` changes. Those PRs auto-merge once CI passes, once Rich turns that on in client-kit. Every other PR waits for Rich.
+- **CI** (`.github/workflows/ci.yml`, copied unchanged from client-kit's `templates/ci.yml`; a change to it is made there) fails if `docs/cms/` differs from client-kit's main, or if a sync PR changes anything outside `docs/cms/`. While a sync PR is open, the drift check fails on other PRs until the sync merges.
+- **A docs-only merge doesn't redeploy,** once the Vercel project's Ignored Build Step skips the build when only `docs/` changed.
+- Before writing or changing any caching code, check the installed Next.js version as `docs/cms/client-website.md` → "Check the installed Next.js version" says. Read `AGENTS.md` (written by `next dev`) and the docs bundled in `node_modules/next/dist/docs/`, not memory.
 
 ## Standard on every site
 
@@ -196,7 +209,7 @@ Rendering is tested by hand: the site in the browser at desktop and phone widths
 ## Workflow Checklist
 
 - Branch from an up-to-date main
-- Check `docs/site.md` (and, once onboarded, `docs/cms/`)
+- Check `docs/site.md` and `docs/cms/`
 - Create a plan in plan mode (EnterPlanMode / ExitPlanMode), never as a chat message
 - On approval, build
 - Checks after building:
@@ -227,9 +240,10 @@ When Rich says to commit, first update Progress below to describe the state afte
   - "Send us a message" lands with the form's header in full under the navbar (`scroll-margin-top`: 132px desktop, 68px phones). Baby's and Tinkerbelle's gallery sizes in `_data/photos.js` were wrong and shifted the page as they loaded; fixed.
   - The old commented-out mobile nav, `mobile_nav.module.css` and the unused carousel `.track`/`.slide` rules are deleted.
 - **Client-kit onboarding (backend `docs/deploy.md` → Onboarding, path B), in progress:**
-  - Step 1 done: the `3dwd-sync` App is installed on this repo.
-  - Step 5, early part: a `main` ruleset requires the `check` status check only. After step 4 adds client-kit's CI, edit it to also require `cms` (it only appears in the list once it has run).
-  - Next: step 2 (a backend session adds `rmarafioti/pet_bodega` to `clients.json`), then steps 3 to 6 as written in `docs/deploy.md`. Quote that doc's steps word for word when walking Rich through them.
+  - Steps 1 to 3 done: the `3dwd-sync` App is installed, the repo is in client-kit's `clients.json` (`autoMerge: false`), and the sync PR (#8) merged `docs/cms/` into `main`.
+  - Step 4 done (`chore/client-kit`): `ci.yml` is client-kit's `templates/ci.yml` (the `cms` and `check` jobs), `CLAUDE.md` imports `@docs/cms/client-website.md` and has The CMS Integration section, and `docs/site.md` says the site uses no abilities yet. `next.config` is unchanged (no `media_folder` yet) and `.prettierignore` already listed `docs/cms/`.
+  - Step 5, early part: a `main` ruleset (id 28898373) requires the `check` status check. Now that step 4's PR has run client-kit's CI, Rich edits it to also require `cms`.
+  - **Next:** the rest of step 5 and step 6, quoted word for word from `docs/deploy.md` for Rich: tick Allow auto-merge and Automatically delete head branches, add `cms` to the ruleset, set the Vercel Ignored Build Step, then a backend session sets `autoMerge` to `true` in client-kit. Onboarding is done when the next client-kit change to `docs/cms/` opens a sync PR here that merges itself on green CI.
 - **Next:**
   - A contact button on the left of the phone navbar (Rich's "north star" contact button).
   - Then issue #4 (phase two): new pages `/contact-us` and `/meet-us`, the grooming form, the revised nav links and review, and the contact form moved to the CMS and Resend.
